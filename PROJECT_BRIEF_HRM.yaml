@@ -1,0 +1,189 @@
+# ==============================================================================
+# PROJECT BRIEF TEMPLATE — ລະບົບຈັດການ ແລະ ຄຸ້ມຄອງພະນັກງານ (HRM & Attendance System)
+# ວິທີໃຊ້: ຄັດລອກໄຟລ໌ນີ້ຄູ່ກັບ MASTER_PROMPT.md ໄປວາງໃນໂຟລເດີໂປຣເຈັກໃໝ່
+# ແລ້ວປ່ຽນຊື່ເປັນ PROJECT_BRIEF_TEMPLATE.yaml (ຫຼື ໃຊ້ຊື່ນີ້ໄດ້ທັນທີ)
+# ==============================================================================
+
+project:
+  slug: "hrm-employee-management"               # ຊື່ໂຟລເດີ / package name (kebab-case)
+  title_lo: "ລະບົບຈັດການ ແລະ ຄຸ້ມຄອງພະນັກງານ [ໃສ່ຊື່ອົງກອນ/ບໍລິສັດ]"
+  title_en: "Human Resource & Employee Management System of [Organization Name]"
+  business_type: "ການຄຸ້ມຄອງຊັບພະຍາກອນມະນຸດ, ການລົງເວລາເຮັດວຽກ, ວັນພັກ, ສະຫວັດດີການ ແລະ ເງິນເດືອນ (HRM, Attendance, Leave, Welfare & Payroll)"
+  default_locale: "lo"                          # lo | th | en | zh
+  report_language: "lo"                         # ພາສາຫຼັກຂອງເຫຼັ້ມລາຍງານ (lo ຫຼື th)
+  auto_run: false                               # false = ຖາມລາຍລະອຽດ & ຢຸດກວດແຜນກ່ອນລົງມືສ້າງ
+
+# ------------------------------------------------------------------------------
+# ແພລດຟອມ ແລະ ເຕັກໂນໂລຊີ (ເລືອກໄດ້: web | csharp-winapp | mobile-flutter | mobile-rn | other)
+# ------------------------------------------------------------------------------
+platform:
+  type: "web"                                   # ປ່ຽນເປັນ csharp-winapp ຫຼື mobile-flutter ໄດ້ຕາມຕ້ອງການ
+  stack: "Next.js 15 + React 19 + TypeScript + Prisma + PostgreSQL"
+  database: "PostgreSQL 16"                     # ເຊັ່ນ PostgreSQL 16 | SQL Server | MySQL 8 | SQLite
+  db_port: 5435                                 # ຕັ້ງພອດບໍ່ໃຫ້ຊົນໂປຣເຈັກອື່ນ (5433/5434)
+
+# ------------------------------------------------------------------------------
+# THEME_CONFIG — ຮູບແບບສີສຳລັບ Box, Table, Header ແລະ Slide (Preset B: Royal Navy & Gold)
+# ------------------------------------------------------------------------------
+theme:
+  preset_name: "Royal Navy & Gold"
+  colors:
+    primary: "#1E3A8A"                          # ສີຟ້າເຂັ້ມເປັນທາງການ ເໝາະກັບອົງກອນ ແລະ ລະບົບ HR
+    primary_dark: "#172554"
+    primary_light: "#EFF6FF"
+    primary_tint: "#DBEAFE"
+    accent: "#D97706"                           # ສີທອງອຳພັນສຳລັບເນັ້ນຈຸດສຳຄັນ
+    accent_light: "#FEF3C7"
+    neutral_dark: "#0F172A"
+    neutral_body: "#334155"
+    neutral_muted: "#64748B"
+    neutral_border: "#CBD5E1"
+    surface_bg: "#F8FAFC"
+    danger: "#DC2626"
+    danger_light: "#FEE2E2"
+    success: "#059669"
+    success_light: "#D1FAE5"
+  box_style:
+    variant: "left-accent"                      # soft-fill | left-accent | outlined-clean | top-stripe
+    border_radius_px: 8
+    border_width_pt: 1.25
+    fill_mode: "tinted"                         # tinted | white
+    code_block_left_bar: true
+  table_style:
+    header_bg: "#1E3A8A"
+    header_text: "#FFFFFF"
+    zebra_striping: true
+    border_style: "full-grid"                   # full-grid | horizontal-only
+    border_color: "#CBD5E1"
+    gantt_bar_color: "#D97706"
+  header_style:
+    chapter_style: "centered-underline"         # classic-academic | centered-underline | tinted-banner
+    chapter_color: "#1E3A8A"
+    h2_color: "#0F172A"
+    h3_color: "#1E3A8A"
+    webapp_sidebar: "dark"                      # dark | light
+    report_header_accent: true
+  slide_style:
+    layout_theme: "split-panel"                 # split-panel | top-banner | minimal-light | left-rail
+    title_slide_bg: "dark"                      # dark | light
+    section_divider_bg: "dark"                  # dark | primary | light
+    card_accent: "left-bar"                     # left-bar | top-bar | border-only
+    diagram_style: "rounded"                    # rounded | sharp
+
+# ------------------------------------------------------------------------------
+# ການຕັ້ງຄ່າການສະແກນເຂົ້າ-ອອກວຽກ & ນະໂຍບາຍທີ່ຜູ້ໃຊ້ກຳນົດເອງໄດ້ (Custom Policies)
+# ------------------------------------------------------------------------------
+attendance_methods:
+  - code: "QR_BARCODE"
+    label_lo: "ສະແກນ QR Code / Barcode ບັດພະນັກງານ (ຜ່ານກ້ອງ ຫຼື ເຄື່ອງສະແກນ)"
+  - code: "GPS_PHOTO"
+    label_lo: "ກົດເຊັກອິນ-ເຊັກເອົາ ພ້ອມພິກັດ GPS (Geofencing) ແລະ ຖ່າຍຮູບຢືນຢັນຕົວຕົນ"
+  - code: "KIOSK_PIN"
+    label_lo: "ໜ້າຈໍ Kiosk ໜ້າຫ້ອງການ (ສະແກນບັດ ຫຼື ກົດລະຫັດ PIN ພະນັກງານ)"
+  - code: "DEVICE_IMPORT_MANUAL"
+    label_lo: "ນຳເຂົ້າຂໍ້ມູນຈາກເຄື່ອງສະແກນລາຍນິ້ວມື/ໃບໜ້າ (CSV/Excel) ແລະ HR ບັນທຶກ/ແກ້ໄຂແທນໄດ້"
+
+customizable_policies:
+  leave_policy: "ຜູ້ບໍລິຫານ/HR ສາມາດເພີ່ມ-ແກ້ໄຂປະເພດການລາພັກເອງໄດ້ (ເຊັ່ນ: ລາພັກປະຈຳປີ, ລາປ່ວຍ, ລາກິດ, ລາຄອດ, ລາແຕ່ງດອງ, ລາບວດ), ກຳນົດໂຄຕ້າວັນພັກ/ປີ, ການສະສົມຂ້າມປີ, ໄດ້ຮັບ/ບໍ່ໄດ້ຮັບເງິນເດືອນ ແລະ ປະຕິທິນວັນພັກລັດຖະການ"
+  welfare_policy: "ຜູ້ບໍລິຫານ/HR ສາມາດເພີ່ມ-ແກ້ໄຂປະເພດສະຫວັດດີການເອງໄດ້ທັງແບບຈ່າຍປະຈຳເດືອນ ແລະ ແບບຂໍເບີກຕາມສິດ (ເຊັ່ນ: ປະກັນສັງຄົມ, ຄ່າອາຫານ, ຄ່າເດີນທາງ, ຄ່າປິ່ນປົວພະຍາບານ, ໂບນັດ, ກອງທຶນ/ກູ້ຢືມພະນັກງານ, ທຶນການສຶກສາລູກ ຫຼື ລາຍການອື່ນໆຕາມອົງກອນກຳນົດ)"
+
+# ------------------------------------------------------------------------------
+# ຄວາມຕ້ອງການຂອງລະບົບຄຸ້ມຄອງພະນັກງານ (ໃຊ້ສ້າງທັງແອັບ + ບົດທີ 1, 3, 4, 5)
+# (ໝາຍເຫດ: ໜ້າປົກ, ໃບຮັບຮອງ ແລະ ຂໍ້ມູນສະຖາບັນ/ນັກສຶກສາ ຈັດທຳແຍກຕ່າງຫາກ)
+# ------------------------------------------------------------------------------
+current_problems:
+  - "ການເກັບກຳຂໍ້ມູນປະຫວັດພະນັກງານ, ສັນຍາຈ້າງ ແລະ ເອກະສານປະຈຳຕົວຍັງໃຊ້ເຈ້ຍ ຫຼື ໄຟລ໌ Excel ແຍກກັນ ເຮັດໃຫ້ຄົ້ນຫາຊັກຊ້າ ແລະ ຂໍ້ມູນອາດສູນຫາຍ"
+  - "ການບັນທຶກເວລາເຂົ້າ-ອອກວຽກຍັງບໍ່ເປັນລະບົບດຽວກັນ ບໍ່ສາມາດກວດສອບການມາຊ້າ, ກັບກ່ອນ ຫຼື ຂາດວຽກແບບ Real-time ແລະ ມີຄວາມສ່ຽງການລົງເວລາແທນກັນ"
+  - "ການຂໍລາພັກ, ຂໍເຮັດວຽກລ່ວງເວລາ (OT) ແລະ ການຕິດຕາມໂຄຕ້າວັນພັກຄົງເຫຼືອດ້ວຍໃບຄຳຮ້ອງເຈ້ຍໃຊ້ເວລາອະນຸມັດຊ້າ ແລະ ມັກຄິດໄລ່ວັນພັກຜິດພາດ"
+  - "ການຄຸ້ມຄອງສະຫວັດດີການພະນັກງານ (ປະກັນສັງຄົມ, ຄ່າປິ່ນປົວ, ເງິນອຸດໜູນ, ໂບນັດ) ຍັງຂາດຄວາມຍືດຫຍຸ່ນໃນການກຳນົດສິດ ແລະ ກວດສອບວົງເງິນຄົງເຫຼືອ"
+  - "ການຄິດໄລ່ເງິນເດືອນ (Payroll) ທີ່ຕ້ອງລວມເງິນເດືອນພື້ນຖານ, OT, ສະຫວັດດີການ ແລະ ຫັກມາຊ້າ/ຂາດວຽກດ້ວຍມືໃຊ້ເວລາດົນ ແລະ ມັກເກີດຄວາມຜິດພາດ"
+  - "ຂາດລະບົບຕິດຕາມຜົນການປະເມີນ KPI, ປະຫວັດການຝຶກອົບຮົມ ແລະ ການສັງລວມລາຍງານຜູ້ບໍລິຫານໄດ້ທັນທີ"
+
+roles:
+  - code: "ADMIN"
+    name_lo: "ຜູ້ບໍລິຫານ / ຝ່າຍບຸກຄະລາກອນ (HR Admin)"
+    permissions:
+      - "ຈັດການຂໍ້ມູນພື້ນຖານທັງໝົດ (ພະແນກ, ຕຳແໜ່ງ, ກະເຮັດວຽກ, ພະນັກງານ, ສັນຍາຈ້າງ, ປະເພດການລາພັກ, ວັນພັກລັດຖະການ, ປະເພດສະຫວັດດີການ, ເກນ KPI/ຝຶກອົບຮົມ)"
+      - "ຕັ້ງຄ່າໜ້າຈໍ Kiosk, ພິມບັດ QR Code ພະນັກງານ, ນຳເຂົ້າຂໍ້ມູນສະແກນ (CSV/Excel) ແລະ ບັນທຶກ/ປັບປຸງເວລາເຂົ້າ-ອອກແທນພະນັກງານ"
+      - "ອະນຸມັດຂັ້ນສຸດທ້າຍສຳລັບຄຳຂໍລາພັກ, ຂໍເຮັດ OT, ຈັດສັນ ແລະ ອະນຸມັດການເບີກສະຫວັດດີການ"
+      - "ຄິດໄລ່ເງິນເດືອນປະຈຳເດືອນ (Payroll), ອະນຸມັດການຈ່າຍເງິນ, ອອກໃບສະລິບເງິນເດືອນ (Payslip) ແລະ ປະເມີນ KPI/ຝຶກອົບຮົມ"
+      - "ຈັດການບັນຊີຜູ້ໃຊ້ລະບົບ (ເພີ່ມ/ແກ້ໄຂ/ລຶບຜູ້ໃຊ້, ກຳນົດສິດ Role, ຣີເຊັດລະຫັດຜ່ານ)"
+      - "ເບິ່ງ ແລະ ພິມລາຍງານທັງໝົດ + ກວດສອບປະຫວັດການໃຊ້ງານ (Audit Logs)"
+  - code: "MANAGER"
+    name_lo: "ຫົວໜ້າພະແນກ (Department Manager)"
+    permissions:
+      - "ເບິ່ງຂໍ້ມູນພະນັກງານ, ກະເຮັດວຽກ ແລະ ສະຖິຕິການເຂົ້າ-ອອກວຽກຂອງພະນັກງານພາຍໃນພະແນກຕົນເອງ"
+      - "ກວດສອບ ແລະ ອະນຸມັດຂັ້ນຕົ້ນສຳລັບຄຳຂໍລາພັກ, ຄຳຂໍເຮັດ OT ແລະ ຄຳຂໍເບີກສະຫວັດດີການຂອງລູກທີມ"
+      - "ໃຫ້ຄະແນນປະເມີນຜົນງານ (KPI) ແລະ ສະເໜີລາຍຊື່ພະນັກງານເຂົ້າຮ່ວມການຝຶກອົບຮົມ"
+      - "ເບິ່ງລາຍງານການເຂົ້າ-ອອກວຽກ, ການລາພັກ, OT ແລະ ຜົນ KPI ຂອງພະແນກຕົນເອງ"
+  - code: "EMPLOYEE"
+    name_lo: "ພະນັກງານ (Employee Self-Service)"
+    permissions:
+      - "ສະແກນເຂົ້າ-ອອກວຽກ (QR Code / ກົດເຊັກອິນ GPS + ຖ່າຍຮູບ / ໃຊ້ບັດຫຼື PIN ທີ່ໜ້າຈໍ Kiosk) ແລະ ເບິ່ງປະຫວັດການລົງເວລາຂອງຕົນເອງ"
+      - "ຍື່ນຄຳຂໍລາພັກ, ກວດສອບຍອດໂຄຕ້າວັນພັກຄົງເຫຼືອ, ເບິ່ງປະຕິທິນວັນພັກ ແລະ ຍື່ນຄຳຂໍເຮັດວຽກລ່ວງເວລາ (OT)"
+      - "ເບິ່ງສິດສະຫວັດດີການຂອງຕົນເອງ ແລະ ຍື່ນຄຳຂໍເບີກສະຫວັດດີການພ້ອມແນບໃບບິນ/ຫຼັກຖານ"
+      - "ເບິ່ງ ແລະ ພິມໃບສະລິບເງິນເດືອນ (Payslip), ຜົນການປະເມີນ KPI ແລະ ປະຫວັດການຝຶກອົບຮົມຂອງຕົນເອງ"
+
+modules:
+  # ກຸ່ມ 1.0: ຈັດການຂໍ້ມູນພື້ນຖານ (Master Data CRUD — ຜູ້ໃຊ້ກຳນົດນະໂຍບາຍເອງໄດ້)
+  master_data:
+    - name: "departments"
+      label_lo: "ຈັດການຂໍ້ມູນພະແນກ"
+      fields: ["code", "name", "managerId", "description", "isActive"]
+    - name: "positions"
+      label_lo: "ຈັດການຂໍ້ມູນຕຳແໜ່ງ"
+      fields: ["code", "name", "departmentId", "level", "minSalary", "maxSalary", "description"]
+    - name: "work-shifts"
+      label_lo: "ຈັດການກະເຮັດວຽກ ແລະ ເວລາເຂົ້າ-ອອກ (Shifts)"
+      fields: ["code", "name", "startTime", "endTime", "breakMinutes", "lateGraceMinutes", "earlyLeaveMinutes", "otMultiplier", "workDays", "officeLat", "officeLng", "geofenceRadiusM", "isActive"]
+    - name: "employees"
+      label_lo: "ຈັດການຂໍ້ມູນພະນັກງານ, ບັດ QR/PIN ແລະ ສັນຍາຈ້າງ"
+      fields: ["code", "qrToken", "kioskPin", "firstName", "lastName", "gender", "dob", "nationalId", "phone", "email", "address", "departmentId", "positionId", "shiftId", "hireDate", "contractType", "contractStartDate", "contractEndDate", "baseSalary", "bankName", "bankAccount", "status"]
+    - name: "leave-types"
+      label_lo: "ຈັດການປະເພດການລາພັກ & ໂຄຕ້າ (ຜູ້ໃຊ້ກຳນົດເອງໄດ້)"
+      fields: ["code", "name", "defaultDaysPerYear", "isPaid", "allowCarryOver", "maxCarryOverDays", "requireDocument", "applicableGender", "minAdvanceDays", "isActive", "description"]
+    - name: "holidays"
+      label_lo: "ຈັດການປະຕິທິນວັນພັກລັດຖະການ ແລະ ວັນພັກອົງກອນ"
+      fields: ["code", "name", "holidayDate", "year", "isPaid", "isRecurring", "description"]
+    - name: "welfare-types"
+      label_lo: "ຈັດການປະເພດສະຫວັດດີການ (ຜູ້ໃຊ້ກຳນົດເອງໄດ້)"
+      fields: ["code", "name", "category", "calcMode", "defaultAmount", "maxAnnualLimit", "eligibilityMonths", "includeInPayroll", "isDeduction", "requireReceipt", "isActive", "description"]
+    - name: "kpi-training-catalog"
+      label_lo: "ຈັດການເກນປະເມີນ KPI ແລະ ຫຼັກສູດຝຶກອົບຮົມ"
+      fields: ["code", "name", "catalogType", "departmentId", "weightPercent", "maxScore", "durationHours", "description", "isActive"]
+
+  # ກຸ່ມ 2.0: ການດຳເນີນງານຫຼັກ (Transactions / Workflows)
+  transactions:
+    - name: "attendance-scan"
+      label_lo: "ໜ້າສະແກນເຂົ້າ-ອອກວຽກ (QR/Barcode, GPS+Photo & Kiosk PIN)"
+      notes: "ຮອງຮັບ 3 ໂໝດໃນໜ້າຈໍດຽວ: (1) ສະແກນ QR Code/Barcode ບັດພະນັກງານຜ່ານກ້ອງ ຫຼື ເຄື່ອງສະແກນ, (2) ກົດເຊັກອິນ-ເຊັກເອົາພ້ອມພິກັດ GPS (ກວດສອບລັດສະໝີຫ້ອງການ Geofence) ແລະ ຖ່າຍຮູບຢືນຢັນຕົວຕົນ, (3) ໂໝດ Kiosk ໜ້າຫ້ອງການ (ສະແກນບັດ ຫຼື ກົດລະຫັດ PIN); ຄິດໄລ່ສະຖານະ ON_TIME/LATE/EARLY_LEAVE, ນາທີມາຊ້າ ແລະ ຊົ່ວໂມງເຮັດວຽກອັດຕະໂນມັດ"
+    - name: "attendance-logs"
+      label_lo: "ຈັດການບັນທຶກເວລາເຮັດວຽກ & ນຳເຂົ້າຈາກເຄື່ອງສະແກນ (CSV/Excel)"
+      notes: "ສະແດງຕາຕະລາງເຂົ້າ-ອອກວຽກປະຈຳວັນ/ເດືອນ, ນຳເຂົ້າໄຟລ໌ CSV/Excel ຈາກເຄື່ອງສະແກນລາຍນິ້ວມື/ໃບໜ້າ (ກວດສອບຂໍ້ມູນຊ້ຳອັດຕະໂນມັດ), ອະນຸຍາດໃຫ້ HR ບັນທຶກ ຫຼື ປັບແກ້ເວລາແທນພ້ອມລະບຸເຫດຜົນ ແລະ ບັນທຶກ AuditLog"
+    - name: "leave-requests"
+      label_lo: "ການຂໍລາພັກ, ອະນຸມັດ ແລະ ຈັດການໂຄຕ້າວັນພັກ"
+      notes: "ພະນັກງານຍື່ນຄຳຂໍລາພັກຕາມປະເພດທີ່ກຳນົດ (ລາປ່ວຍ, ລາກິດ, ລາພັກປະຈຳປີ, ລາຄອດ ຫຼື ປະເພດອື່ນໆ), ລະບົບຄິດໄລ່ຈຳນວນວັນເຮັດວຽກໂດຍຫັກວັນພັກລັດຖະການ/ວັນພັກປະຈຳອາທິດອັດຕະໂນມັດ, ກວດສອບຍອດໂຄຕ້າຄົງເຫຼືອ, ອະນຸມັດຕາມລຳດັບ PENDING → MANAGER_APPROVED → APPROVED/REJECTED ແລະ ຕັດໂຄຕ້າໃນ Database Transaction"
+    - name: "overtime-requests"
+      label_lo: "ການຂໍເຮັດວຽກລ່ວງເວລາ (OT) ແລະ ອະນຸມັດ"
+      notes: "ບັນທຶກຄຳຂໍເຮັດ OT (ວັນທຳມະດາ / ວັນພັກປະຈຳອາທິດ / ວັນພັກລັດຖະການ), ຄິດໄລ່ຊົ່ວໂມງ ແລະ ອັດຕາຄູນອັດຕະໂນມັດ, ສົ່ງອະນຸມັດຈາກຫົວໜ້າພະແນກ/HR ແລະ ເຊື່ອມໂຍງເຂົ້າລະບົບ Payroll"
+    - name: "welfare-benefits"
+      label_lo: "ການຈັດສັນ ແລະ ຂໍເບີກສະຫວັດດີການພະນັກງານ"
+      notes: "ຮອງຮັບ 2 ຮູບແບບ: (1) ກຳນົດສິດສະຫວັດດີການປະຈຳໃຫ້ພະນັກງານ (ປະກັນສັງຄົມ, ຄ່າອາຫານ/ເດີນທາງ, ເງິນອຸດໜູນຕ່າງໆ), (2) ພະນັກງານຍື່ນຄຳຂໍເບີກສະຫວັດດີການຕາມສິດ (ຄ່າປິ່ນປົວ, ໂບນັດ, ກອງທຶນ/ກູ້ຢືມ, ສະຫວັດດີການກຳນົດເອງ) ພ້ອມແນບໃບບິນ, ກວດສອບວົງເງິນຄົງເຫຼືອປະຈຳປີ ແລະ ອະນຸມັດເບີກຈ່າຍ"
+    - name: "payroll"
+      label_lo: "ການຄິດໄລ່ເງິນເດືອນ (Payroll) ແລະ ອອກໃບສະລິບ (Payslip)"
+      notes: "ສ້າງຮອບເງິນເດືອນປະຈຳເດືອນ, ດຶງຂໍ້ມູນເງິນເດືອນພື້ນຖານ + ຄ່າ OT ທີ່ອະນຸມັດແລ້ວ + ສະຫວັດດີການ/ເງິນອຸດໜູນ/ໂບນັດ − ຫັກມາຊ້າ/ຂາດວຽກ/ລາບໍ່ຮັບເງິນເດືອນ − ຫັກປະກັນສັງຄົມ/ພາສີ/ກູ້ຢືມ ພາຍໃນ ACID Transaction, ປ່ຽນສະຖານະ DRAFT → APPROVED → PAID ແລະ ພິມໃບສະລິບເງິນເດືອນ"
+    - name: "performance-training"
+      label_lo: "ການປະເມີນຜົນງານ (KPI), ການຝຶກອົບຮົມ ແລະ ຕໍ່ສັນຍາຈ້າງ"
+      notes: "ບັນທຶກການປະເມີນຜົນງານ KPI ປະຈຳໄຕມາດ/ປີ ໂດຍຫົວໜ້າພະແນກ ແລະ HR (ຄິດໄລ່ຄະແນນຖ່ວງນ້ຳໜັກ ແລະ ເກຣດ A–F ອັດຕະໂນມັດ), ບັນທຶກການເຂົ້າຮ່ວມຝຶກອົບຮົມ/ໃບຢັ້ງຢືນ ແລະ ແຈ້ງເຕືອນສັນຍາຈ້າງໃກ້ໝົດອາຍຸ"
+
+  # ກຸ່ມ 3.0: ລາຍງານ ແລະ ເອກະສານພ້ອມພິມ (Printable Reports — A4 & ໃບເອກະສານ)
+  reports:
+    - "ລາຍງານຂໍ້ມູນພະນັກງານ ແລະ ສັນຍາຈ້າງ (ແຍກຕາມພະແນກ / ຕຳແໜ່ງ)"
+    - "ລາຍງານການສະແກນເຂົ້າ-ອອກວຽກປະຈຳວັນ / ເດືອນ (Attendance Log)"
+    - "ລາຍງານສະຫຼຸບການມາຊ້າ, ຂາດວຽກ ແລະ ຊົ່ວໂມງເຮັດວຽກລ່ວງເວລາ (OT)"
+    - "ລາຍງານການລາພັກ ແລະ ຍອດໂຄຕ້າວັນພັກຄົງເຫຼືອຂອງພະນັກງານ (Leave Balance)"
+    - "ລາຍງານສະຫວັດດີການ ແລະ ການເບີກຈ່າຍສະຫວັດດີການພະນັກງານ"
+    - "ລາຍງານສະຫຼຸບການຈ່າຍເງິນເດືອນປະຈຳເດືອນ (Monthly Payroll Summary)"
+    - "ລາຍງານຜົນການປະເມີນ KPI ແລະ ປະຫວັດການຝຶກອົບຮົມພະນັກງານ"
+    - "ບັດປະຈຳຕົວພະນັກງານພ້ອມ QR Code (Employee ID Card)"
+    - "ໃບສະລິບເງິນເດືອນພະນັກງານ (Employee Payslip)"

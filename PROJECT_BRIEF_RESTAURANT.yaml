@@ -1,0 +1,157 @@
+# ==============================================================================
+# PROJECT BRIEF TEMPLATE — ระบบจัดการร้านอาหาร (Restaurant Management System)
+# วิธีใช้: คัดลอกไฟล์นี้คู่กับ MASTER_PROMPT.md ไปวางในโฟลเดอร์โปรเจกต์ใหม่
+# แล้วเปลี่ยนชื่อเป็น PROJECT_BRIEF_TEMPLATE.yaml (หรือใช้ชื่อนี้ได้ทันที)
+# ==============================================================================
+
+project:
+  slug: "restaurant-management"                 # ชื่อโฟลเดอร์ / package name (kebab-case)
+  title_lo: "ລະບົບຈັດການຮ້ານອາຫານ [ໃສ່ຊື່ຮ້ານ]"
+  title_en: "Restaurant Management System of [Restaurant Name]"
+  business_type: "ຮ້ານອາຫານ ແລະ ເຄື່ອງດື່ມ (Restaurant & Beverage)"
+  default_locale: "lo"                          # lo | th | en | zh
+  report_language: "lo"                         # ภาษาหลักของเล่มรายงาน (lo หรือ th)
+  auto_run: false                               # false = ถามรายละเอียด & หยุดตรวจแผนก่อนทำ
+
+# ------------------------------------------------------------------------------
+# แพลตฟอร์มและเทคโนโลยี (เลือกได้: web | csharp-winapp | mobile-flutter | mobile-rn | other)
+# ------------------------------------------------------------------------------
+platform:
+  type: "web"                                   # เปลี่ยนเป็น csharp-winapp หรือ mobile-flutter ได้ตามต้องการ
+  stack: "Next.js 15 + React 19 + TypeScript + Prisma + PostgreSQL"
+  database: "PostgreSQL 16"                     # เช่น PostgreSQL 16 | SQL Server | MySQL 8 | SQLite
+  db_port: 5434                                 # ตั้งพอร์ตไม่ให้ชนโปรเจกต์อื่น
+
+# ------------------------------------------------------------------------------
+# THEME_CONFIG — รูปแบบสีสำหรับ Box, Table, Header และ Slide (Preset E: Crimson & Charcoal)
+# ------------------------------------------------------------------------------
+theme:
+  preset_name: "Crimson & Charcoal"
+  colors:
+    primary: "#B91C1C"                          # สีแดงเข้มอบอุ่นเหมาะกับร้านอาหาร
+    primary_dark: "#7F1D1D"
+    primary_light: "#FEF2F2"
+    primary_tint: "#FEE2E2"
+    accent: "#F59E0B"                           # สีทอง/เหลืองอำพัน
+    accent_light: "#FEF3C7"
+    neutral_dark: "#1E293B"
+    neutral_body: "#334155"
+    neutral_muted: "#64748B"
+    neutral_border: "#CBD5E1"
+    surface_bg: "#F8FAFC"
+    danger: "#DC2626"
+    danger_light: "#FEE2E2"
+    success: "#059669"
+    success_light: "#D1FAE5"
+  box_style:
+    variant: "top-stripe"                       # soft-fill | left-accent | outlined-clean | top-stripe
+    border_radius_px: 8
+    border_width_pt: 1.25
+    fill_mode: "white"                          # tinted | white
+    code_block_left_bar: true
+  table_style:
+    header_bg: "#B91C1C"
+    header_text: "#FFFFFF"
+    zebra_striping: true
+    border_style: "horizontal-only"             # full-grid | horizontal-only
+    border_color: "#CBD5E1"
+    gantt_bar_color: "#F59E0B"
+  header_style:
+    chapter_style: "tinted-banner"              # classic-academic | centered-underline | tinted-banner
+    chapter_color: "#7F1D1D"
+    h2_color: "#1E293B"
+    h3_color: "#B91C1C"
+    webapp_sidebar: "dark"                      # dark | light
+    report_header_accent: true
+  slide_style:
+    layout_theme: "top-banner"                  # split-panel | top-banner | minimal-light | left-rail
+    title_slide_bg: "dark"                      # dark | light
+    section_divider_bg: "primary"               # dark | primary | light
+    card_accent: "top-bar"                      # left-bar | top-bar | border-only
+    diagram_style: "rounded"                    # rounded | sharp
+
+# ------------------------------------------------------------------------------
+# ความต้องการของระบบร้านอาหาร (ใช้สร้างทั้งแอป + บทที่ 1, 3, 4, 5)
+# (หมายเหตุ: หน้าปก, ใบรับรอง และข้อมูลสถาบัน/นักศึกษา จัดทำแยกต่างหาก)
+# ------------------------------------------------------------------------------
+current_problems:
+  - "ການຈົດລາຍການສັ່ງອາຫານດ້ວຍເຈ້ຍເຮັດໃຫ້ຊັກຊ້າ, ໃບອໍເດີອາດຕົກຫຼົ່ນ ຫຼື ສົ່ງເຂົ້າຄົວຜິດໂຕະ"
+  - "ບໍ່ສາມາດກວດສອບສະຖານະໂຕະ (ວ່າງ / ມີລູກຄ້າ / ຈອງແລ້ວ) ໄດ້ແບບ Real-time"
+  - "ການຄິດໄລ່ໃບບິນ, ສ່ວນຫຼຸດ ແລະ ການແຍກ/ລວມໂຕະດ້ວຍເຄື່ອງຄິດເລກມັກເກີດຄວາມຜິດພາດ"
+  - "ການຕິດຕາມວັດຖຸດິບໃນຄົວ ແລະ ການສະຫຼຸບລາຍຮັບ-ລາຍຈ່າຍປະຈຳວັນ/ເດືອນເຮັດໄດ້ຍາກ ແລະ ຊັກຊ້າ"
+
+roles:
+  - code: "ADMIN"
+    name_lo: "ເຈົ້າຂອງຮ້ານ / ຜູ້ຈັດການ"
+    permissions:
+      - "ຈັດການຂໍ້ມູນພື້ນຖານທັງໝົດ (ພະນັກງານ, ໂຕະອາຫານ, ປະເພດເມນູ, ເມນູອາຫານ, ວັດຖຸດິບ, ຜູ້ສະໜອງ)"
+      - "ຈັດການການຈອງໂຕະ, ສັ່ງອາຫານ, ເຊັກບິນ, ຈັດຊື້/ນຳເຂົ້າວັດຖຸດິບ"
+      - "ຈັດການບັນຊີຜູ້ໃຊ້ລະບົບ (ເພີ່ມ/ແກ້ໄຂ/ລຶບຜູ້ໃຊ້, ກຳນົດສິດ Role, ຣີເຊັດລະຫັດຜ່ານ)"
+      - "ເບິ່ງ ແລະ ພິມລາຍງານທັງໝົດ + ກວດສອບປະຫວັດການໃຊ້ງານ (Audit Logs)"
+  - code: "CASHIER"
+    name_lo: "ພະນັກງານແຄັດເຊຍ / ບໍລິການ"
+    permissions:
+      - "ຈັດການການຈອງໂຕະ, ເປີດໂຕະ, ຮັບອໍເດີສັ່ງອາຫານສົ່ງເຂົ້າຄົວ"
+      - "ຍ້າຍໂຕະ, ເພີ່ມ/ຍົກເລີກລາຍການອາຫານ, ເຊັກບິນ, ຮັບຊຳລະເງິນ (ສົດ/ໂອນ) ແລະ ພິມໃບບິນ"
+      - "ເບິ່ງລາຍງານການຂາຍ ແລະ ການຊຳລະເງິນປະຈຳວັນ"
+  - code: "KITCHEN"
+    name_lo: "ພະນັກງານຄົວ"
+    permissions:
+      - "ເບິ່ງຄິວອໍເດີອາຫານຕາມລຳດັບເວລາ (Kitchen Queue)"
+      - "ອັບເດດສະຖານະອາຫານ (ລໍຖ້າ → ກຳລັງປຸງແຕ່ງ → ພ້ອມເສີບ/ສຳເລັດ)"
+      - "ກວດສອບ ແລະ ແຈ້ງສະຖານະເມນູໝົດ/ວັດຖຸດິບໃກ້ໝົດ"
+
+modules:
+  # กลุ่ม 1.0: จัดการข้อมูลพื้นฐาน (Master Data CRUD)
+  master_data:
+    - name: "employees"
+      label_lo: "ຈັດການຂໍ້ມູນພະນັກງານ"
+      fields: ["code", "name", "position", "phone", "address"]
+    - name: "tables"
+      label_lo: "ຈັດການຂໍ້ມູນໂຕະອາຫານ"
+      fields: ["code", "name", "zone", "capacity", "status"]
+    - name: "menu-categories"
+      label_lo: "ຈັດການປະເພດອາຫານ ແລະ ເຄື່ອງດື່ມ"
+      fields: ["code", "name"]
+    - name: "menu-items"
+      label_lo: "ຈັດການລາຍການອາຫານ ແລະ ເຄື່ອງດື່ມ"
+      fields: ["code", "name", "categoryId", "price", "costPrice", "unit", "isAvailable", "description"]
+    - name: "ingredients"
+      label_lo: "ຈັດການຂໍ້ມູນວັດຖຸດິບ"
+      fields: ["code", "name", "stock", "minStock", "unit", "unitCost"]
+    - name: "suppliers"
+      label_lo: "ຈັດການຂໍ້ມູນຜູ້ສະໜອງວັດຖຸດິບ"
+      fields: ["code", "name", "phone", "address"]
+
+  # กลุ่ม 2.0: การดำเนินงานหลัก (Transactions / Workflows)
+  transactions:
+    - name: "pos"
+      label_lo: "ໜ້າຂາຍ POS ໜ້າຮ້ານ (Point of Sale)"
+      notes: "ໜ້າຂາຍແບບໄວ (Split Screen: ກຣິດເມນູຕາມປະເພດ/ຄົ້ນຫາ + ກະຕ່າອໍເດີດ້ານຂວາ), ຮອງຮັບທັງ ກິນທີ່ຮ້ານ (Dine-in ເລືອກໂຕະ) ແລະ ຊື້ກັບບ້ານ (Takeaway), ສົ່ງເຂົ້າຄົວ, ຄິດໄລ່ສ່ວນຫຼຸດ/ເງິນທອນ, ຊຳລະເງິນ (CASH/TRANSFER) ແລະ ພິມໃບບິນທັນທີ"
+    - name: "reservations"
+      label_lo: "ການຈອງໂຕະອາຫານ"
+      notes: "ບັນທຶກຊື່ລູກຄ້າ, ເບີໂທ, ວັນ-ເວລາ, ຈຳນວນຄົນ, ເລືອກໂຕະ, ສະຖານະ RESERVED/CHECKED_IN/CANCELLED"
+    - name: "orders"
+      label_lo: "ຜັງໂຕະ ແລະ ການສັ່ງອາຫານ (Table Orders)"
+      notes: "ສະແດງຜັງໂຕະແບບ Real-time (ວ່າງ/ມີລູກຄ້າ/ຈອງ), ເປີດໂຕະ, ເພີ່ມອໍເດີສົ່ງເຂົ້າຄົວ, ຍ້າຍ/ລວມໂຕະ, ໝາຍເຫດພິເສດ"
+    - name: "kitchen"
+      label_lo: "ຈັດການຄິວຄົວ (Kitchen Display)"
+      notes: "ສະແດງລາຍການອາຫານທີ່ລໍຖ້າປຸງແຕ່ງ, ກົດປ່ຽນສະຖານະ PENDING → COOKING → SERVED"
+    - name: "billing"
+      label_lo: "ການເຊັກບິນ ແລະ ຊຳລະເງິນ"
+      notes: "ຄິດໄລ່ຍອດລວມ, ສ່ວນຫຼຸດ, ຮອງຮັບເງິນສົດ (CASH) / ໂອນເງິນ (TRANSFER), ຄິດໄລ່ເງິນທອນ, ປິດໂຕະອັດຕະໂນມັດ, ພິມໃບບິນ"
+    - name: "stock-purchases"
+      label_lo: "ການຈັດຊື້ ແລະ ນຳເຂົ້າວັດຖຸດິບ"
+      notes: "ບັນທຶກການຊື້ວັດຖຸດິບຈາກຜູ້ສະໜອງ, ເພີ່ມສະຕັອກວັດຖຸດິບອັດຕະໂນມັດ ແລະ ບັນທຶກເປັນລາຍຈ່າຍຂອງຮ້ານ"
+
+  # กลุ่ม 3.0: รายงานและเอกสารพร้อมพิมพ์ (Printable Reports)
+  reports:
+    - "ລາຍງານລາຍການອາຫານ ແລະ ເຄື່ອງດື່ມ"
+    - "ລາຍງານຂໍ້ມູນພະນັກງານ"
+    - "ລາຍງານຍອດຂາຍປະຈຳວັນ / ເດືອນ"
+    - "ລາຍງານເມນູອາຫານຂາຍດີ (Top Selling)"
+    - "ລາຍງານການຊຳລະເງິນ (ເງິນສົດ / ໂອນເງິນ)"
+    - "ລາຍງານວັດຖຸດິບຄົງເຫຼືອ ແລະ ໃກ້ໝົດ"
+    - "ລາຍງານການຈັດຊື້ວັດຖຸດິບ (ລາຍຈ່າຍ)"
+    - "ລາຍງານສະຫຼຸບລາຍຮັບ-ລາຍຈ່າຍ"
+    - "ໃບບິນຮັບເງິນ / ໃບຄິດເງິນໂຕະອາຫານ"

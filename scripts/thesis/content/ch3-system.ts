@@ -1,0 +1,343 @@
+import type { BriefData, DocBlock } from "../types";
+
+export function buildChapter3(brief: BriefData): DocBlock[] {
+  const ddHeaders = ["ຊື່ແອດທິບິວ", "ປະເພດ", "ຂະໜາດ", "ຄວາມໝາຍ", "ຄ່າວ່າງ", "ຄີ", "ອ້າງອີງ"];
+  const ddWidths = [18, 13, 9, 27, 11, 8, 14];
+
+  return [
+    { type: "chapter", no: "ບົດທີ 3", title: "ການພັດທະນາລະບົບ" },
+
+    { type: "h2", text: "3.1 ວິເຄາະ" },
+    { type: "h3", text: "3.1.1 ການເຮັດວຽກຂອງລະບົບປັດຈຸບັນ" },
+
+    { type: "para", text: "1) ການຂາຍ:", bold: true },
+    {
+      type: "para",
+      indent: true,
+      text: `ການເຮັດວຽກຂອງລະບົບປັດຈຸບັນໃນ ${brief.organization.name_lo} ແມ່ນຍັງເປັນລະບົບປະມວນຜົນດ້ວຍມືເປັນສ່ວນໃຫຍ່ ເຊິ່ງມີຄວາມຊັກຊ້າໃນການຂາຍສິນຄ້າໃຫ້ກັບລູກຄ້າ ແລະ ບາງເທື່ອກໍອາດເຮັດໃຫ້ເກີດຄວາມຜິດພາດໄດ້ໃນການຄິດໄລ່ເງິນ ແລະ ການອອກໃບບິນການຂາຍ. ການຂາຍໃນຮ້ານມີຢູ່ 2 ປະເພດ ຄື: ການຂາຍສົ່ງ ເປັນການຂາຍໃຫ້ແກ່ບັນດາຮ້ານຄ້າຍ່ອຍ ຫຼື ລູກຄ້າທົ່ວໄປທີ່ຊື້ສິນຄ້າເປັນຈຳນວນຫຼາຍຈະຄິດໄລ່ເປັນລາຄາຂາຍສົ່ງ ແລະ ການຂາຍຍ່ອຍ ເປັນການຂາຍສິນຄ້າແບບຫົວໜ່ວຍເຊິ່ງຈະມີລາຄາແພງກວ່າລາຄາຂາຍສົ່ງ.`,
+    },
+    {
+      type: "para",
+      indent: true,
+      text: "ການບັນທຶກຂໍ້ມູນສິນຄ້າແມ່ນຍັງໃຊ້ການຈົດໄວ້ໃນແຟ້ມເອກະສານ ເຊິ່ງອາດເຮັດໃຫ້ມີການສູນເສຍໄດ້ ແລະ ຍັງຫຍຸ້ງຍາກໃນການຄົ້ນຫາຂໍ້ມູນສິນຄ້າທີ່ລູກຄ້າຕ້ອງການ. ການສະຫຼຸບລາຍຮັບປະຈຳວັນ-ປະຈຳເດືອນຕ້ອງໄດ້ນຳໃບບິນແຕ່ລະໃບມາບວກເຂົ້າກັນດ້ວຍເຄື່ອງຄິດເລກ ຊຶ່ງຊັກຊ້າ ແລະ ອາດຜິດພາດໄດ້ງ່າຍ. ສ່ວນການກວດກາສິນຄ້າໃນສາງຍັງໃຊ້ການນັບສິນຄ້າຕົວຈິງເທື່ອລະລາຍການ.",
+    },
+
+    { type: "para", text: "2) ການສັ່ງຊື້ ແລະ ນຳເຂົ້າສິນຄ້າ:", bold: true },
+    {
+      type: "para",
+      indent: true,
+      text: "ການສັ່ງຊື້ສິນຄ້າເຂົ້າຮ້ານແມ່ນຍັງຂຽນເປັນລາຍການໃສ່ເຈ້ຍແລ້ວໂທສັ່ງກັບບໍລິສັດ ຫຼື ຜູ້ສະໜອງ ເຊິ່ງເຮັດໃຫ້ເສຍເວລາໃນການກວດສອບວ່າສິນຄ້າໃດໃກ້ໝົດສະຕັອກ ຫຼື ໝົດແລ້ວ. ການສະຫຼຸບລາຍຈ່າຍແມ່ນເກັບໃບບິນທີ່ຜູ້ສະໜອງນຳສົ່ງໃຫ້ມາບວກລວມກັນ ເຊິ່ງບາງເທື່ອໃບບິນອາດສູນຫາຍເຮັດໃຫ້ສະຫຼຸບລາຍຈ່າຍບໍ່ຖືກຕ້ອງ.",
+    },
+
+    { type: "para", text: "3) ການຊຳລະເງິນ ແລະ ຕິດໜີ້:", bold: true },
+    {
+      type: "para",
+      indent: true,
+      text: "ການຊຳລະເງິນຂອງລູກຄ້າມີ 2 ປະເພດ ຄື: ລູກຄ້າທີ່ຊື້ແລ້ວຊຳລະເງິນຄົບຕາມຈຳນວນ ແລະ ລູກຄ້າທີ່ຊື້ແລ້ວຊຳລະບາງສ່ວນ ຫຼື ຕິດໜີ້ໄວ້ກ່ອນ. ທາງຮ້ານຕ້ອງຈົດຊື່ລູກຄ້າຕິດໜີ້ໄວ້ໃນປຶ້ມບັນຊີ ເມື່ອລູກຄ້າມາຊຳລະໜີ້ກໍຕ້ອງມາຄົ້ນຫາຊື່ຕາມວັນທີ ເຊິ່ງໃຊ້ເວລາດົນ ແລະ ອາດເກີດການຫຼົງລືມໄດ້.",
+    },
+    { type: "figure", file: "fig-3-1-old-system.png", caption: "ຮູບທີ 3.1 ພາບລວມຂອງລະບົບເກົ່າ", maxW: 520, maxH: 340 },
+
+    { type: "h3", text: "3.1.2 ບັນຫາ ແລະ ສາເຫດ" },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.1 ສະແດງບັນຫາ, ສາເຫດ ແລະ ວິທີແກ້ໄຂ",
+      headers: ["ບັນຫາ", "ສາເຫດ", "ວິທີແກ້ໄຂ"],
+      colWidths: [28, 36, 36],
+      rows: [
+        [
+          "ການຄົ້ນຫາຂໍ້ມູນຂອງຮ້ານຍັງໃຊ້ເວລາດົນໃນການຄົ້ນຫາ",
+          "ເອກະສານຍັງບັນທຶກຢູ່ໃນແຟ້ມເອກະສານ ຈຶ່ງມີຄວາມຊັກຊ້າ ແລະ ບາງເທື່ອຂໍ້ມູນອາດສູນເສຍຍ້ອນເກັບໄວ້ຫຼາຍບ່ອນ",
+          "ໃຫ້ລະບົບຈັດເກັບລົງຖານຂໍ້ມູນ PostgreSQL ແລະ ຊ່ວຍຄົ້ນຫາຂໍ້ມູນສິນຄ້າ, ລູກຄ້າ ແລະ ລາຍຮັບ-ລາຍຈ່າຍໄດ້ທັນທີ",
+        ],
+        [
+          "ການສ້າງລາຍງານລາຍຮັບຍັງຊັກຊ້າ ແລະ ເກີດຄວາມຜິດພາດ",
+          "ຕ້ອງບວກໃບບິນແຕ່ລະໃບມາເຂົ້າກັນ ແລະ ບາງເທື່ອຂາຍຍ່ອຍບໍ່ໄດ້ຈົດໃສ່ໃບບິນ",
+          "ໃຫ້ລະບົບຄິດໄລ່, ບັນທຶກ ແລະ ສະຫຼຸບລາຍງານລາຍຮັບອັດຕະໂນມັດຫຼັງມີການຂາຍ ແລະ ຮັບຊຳລະທຸກຄັ້ງ",
+        ],
+        [
+          "ການສ້າງລາຍງານລາຍຈ່າຍຍັງຊັກຊ້າ ແລະ ເກີດຄວາມຜິດພາດ",
+          "ຕ້ອງເອົາໃບບິນທີ່ຜູ້ສະໜອງນຳສົ່ງໃຫ້ມາບວກເຂົ້າກັນ ບາງເທື່ອໃບບິນອາດສູນຫາຍ",
+          "ໃຫ້ລະບົບບັນທຶກການສັ່ງຊື້ ແລະ ການນຳເຂົ້າສິນຄ້າພ້ອມສະຫຼຸບລາຍງານລາຍຈ່າຍອັດຕະໂນມັດ",
+        ],
+        [
+          "ການຄິດໄລ່ໃບບິນໃຫ້ກັບລູກຄ້າຍັງມີຄວາມຊັກຊ້າ ແລະ ຫຍຸ້ງຍາກ",
+          "ຍັງໃຊ້ຈັກຄິດໄລ່ ແລະ ຈົດກ່າຍໃບບິນດ້ວຍມື",
+          "ໃຫ້ລະບົບຄິດໄລ່ລາຄາຂາຍສົ່ງ/ຍ່ອຍອັດຕະໂນມັດ ແລະ ສັ່ງພິມໃບບິນໃຫ້ລູກຄ້າໄດ້ທັນທີ",
+        ],
+        [
+          "ການກວດສອບຈຳນວນສິນຄ້າໃນຮ້ານຍັງມີຄວາມຊັກຊ້າ ແລະ ຫຍຸ້ງຍາກ",
+          "ການກວດສອບສິນຄ້າຍັງໃຊ້ການນັບຈຳນວນສິນຄ້າແຕ່ລະຢ່າງດ້ວຍຕົນເອງ",
+          "ໃຫ້ລະບົບຕັດສະຕັອກອັດຕະໂນມັດເມື່ອຂາຍ, ເພີ່ມສະຕັອກເມື່ອນຳເຂົ້າ ແລະ ແຈ້ງເຕືອນສິນຄ້າໃກ້ໝົດ",
+        ],
+        [
+          "ການສະຫຼຸບການຊຳລະເງິນ ຫຼື ຕິດໜີ້ຍັງຊັກຊ້າ, ຫຍຸ້ງຍາກ ແລະ ຜິດພາດ",
+          "ຈົດບັນທຶກໄວ້ໃນແຟ້ມເອກະສານ ຄົ້ນຫາຍາກເມື່ອລູກຄ້າມາຊຳລະ ແລະ ອາດລືມບັນທຶກ",
+          "ໃຫ້ລະບົບບັນທຶກສະຖານະ PAID/PARTIAL/CREDIT ທຸກບິນ ພ້ອມອອກໃບບິນຮັບຊຳລະໜີ້",
+        ],
+      ],
+    },
+
+    { type: "h3", text: "3.1.3 ຄວາມຕ້ອງການຂອງລະບົບໃໝ່" },
+    { type: "para", text: "1) ເຈົ້າຂອງຮ້ານ / ຜູ້ບໍລິຫານ (ADMIN):", bold: true },
+    { type: "bullet", text: "ສາມາດຮູ້ລາຍລະອຽດ ແລະ ຈຳນວນຄົງເຫຼືອຂອງສິນຄ້າທັງໝົດພາຍໃນຮ້ານໄດ້ທັນທີ." },
+    { type: "bullet", text: "ສາມາດຈັດການຂໍ້ມູນພະນັກງານ, ລູກຄ້າ, ປະເພດສິນຄ້າ, ສິນຄ້າ ແລະ ຜູ້ສະໜອງ (ເພີ່ມ, ແກ້ໄຂ, ລຶບ, ຄົ້ນຫາ)." },
+    { type: "bullet", text: "ສາມາດປັບປຸງລາຄາທຶນ, ລາຄາຂາຍສົ່ງ ແລະ ລາຄາຂາຍຍ່ອຍຂອງສິນຄ້າໄດ້." },
+    { type: "bullet", text: "ສາມາດສ້າງໃບສັ່ງຊື້ສິນຄ້າ (Purchase Order) ແລະ ບັນທຶກການນຳເຂົ້າສິນຄ້າ (Stock Import) ເພີ່ມສະຕັອກອັດຕະໂນມັດ." },
+    { type: "bullet", text: "ສາມາດກວດສອບຂໍ້ມູນການຂາຍ, ລູກຄ້າຕິດໜີ້, ພິມລາຍງານທັງໝົດ 8 ລາຍການ ແລະ ກວດສອບປະຫວັດການໃຊ້ງານ (Audit Logs)." },
+
+    { type: "para", text: "2) ພະນັກງານ (USER):", bold: true },
+    { type: "bullet", text: "ສາມາດຂາຍສິນຄ້າທັງແບບຂາຍສົ່ງ ແລະ ຂາຍຍ່ອຍ ພ້ອມຕັດສະຕັອກອັດຕະໂນມັດ." },
+    { type: "bullet", text: "ສາມາດອອກໃບບິນ ແລະ ພິມໃບບິນໃຫ້ແກ່ລູກຄ້າໄດ້ຢ່າງສະດວກ ແລະ ຖືກຕ້ອງ." },
+    { type: "bullet", text: "ສາມາດບັນທຶກການຮັບຊຳລະໜີ້ (ບາງສ່ວນ ຫຼື ຄົບຈຳນວນ) ຂອງລູກຄ້າຕິດໜີ້." },
+    { type: "bullet", text: "ສາມາດກວດສອບລາຍລະອຽດສິນຄ້າຄົງເຫຼືອ, ຈັດການຂໍ້ມູນລູກຄ້າ ແລະ ເບິ່ງລາຍງານການຂາຍ/ຊຳລະເງິນ." },
+
+    // =========================================================================
+    // 3.2 SYSTEM DESIGN
+    // =========================================================================
+    { type: "h2", text: "3.2 ອອກແບບ" },
+    { type: "h3", text: "3.2.1 ການເຮັດວຽກຂອງລະບົບໃໝ່" },
+    {
+      type: "para",
+      indent: true,
+      text: "ພາບລວມຂອງລະບົບໃໝ່ເປັນຮູບແບບ Web-based Application ພັດທະນາດ້ວຍ Next.js 15, React 19, TypeScript, Auth.js v5 ແລະ ນຳໃຊ້ຖານຂໍ້ມູນ PostgreSQL ຜ່ານ Prisma ORM ເພື່ອຈັດເກັບຂໍ້ມູນຢ່າງເປັນລະບົບ ດັ່ງສະແດງໃນຮູບທີ 3.2.",
+    },
+    { type: "figure", file: "fig-3-2-new-system.png", caption: "ຮູບທີ 3.2 ສະແດງການເຮັດວຽກຂອງລະບົບໃໝ່", maxW: 540, maxH: 320 },
+
+    { type: "h3", text: "3.2.2 ຂອບເຂດຂອງລະບົບໃໝ່" },
+    { type: "para", text: "1) List of Boundaries:", bold: true },
+    { type: "numbered", prefix: "ກ.", text: "ເຈົ້າຂອງຮ້ານ / ຜູ້ບໍລິຫານ (ADMIN)" },
+    { type: "numbered", prefix: "ຂ.", text: "ລູກຄ້າ (Customer)" },
+    { type: "numbered", prefix: "ຄ.", text: "ພະນັກງານ (USER)" },
+    { type: "numbered", prefix: "ງ.", text: "ຜູ້ສະໜອງສິນຄ້າ (Supplier)" },
+
+    { type: "para", text: "2) List of Data Stores:", bold: true },
+    { type: "numbered", prefix: "ກ.", text: "D1 ແຟ້ມຂໍ້ມູນພະນັກງານ (employees)" },
+    { type: "numbered", prefix: "ຂ.", text: "D2 ແຟ້ມຂໍ້ມູນລູກຄ້າ (customers)" },
+    { type: "numbered", prefix: "ຄ.", text: "D3 ແຟ້ມຂໍ້ມູນປະເພດສິນຄ້າ (categories)" },
+    { type: "numbered", prefix: "ງ.", text: "D4 ແຟ້ມຂໍ້ມູນສິນຄ້າ (products)" },
+    { type: "numbered", prefix: "ຈ.", text: "D5 ແຟ້ມຂໍ້ມູນຜູ້ສະໜອງ (suppliers)" },
+    { type: "numbered", prefix: "ສ.", text: "D6 ແຟ້ມຂໍ້ມູນການຂາຍ ແລະ ລາຍລະອຽດການຂາຍ (sales, sale_items)" },
+    { type: "numbered", prefix: "ຊ.", text: "D7 ແຟ້ມຂໍ້ມູນການຊຳລະເງິນ / ຕິດໜີ້ (payments)" },
+    { type: "numbered", prefix: "ຍ.", text: "D8 ແຟ້ມຂໍ້ມູນການສັ່ງຊື້ (purchase_orders, purchase_order_items)" },
+    { type: "numbered", prefix: "ດ.", text: "D9 ແຟ້ມຂໍ້ມູນການນຳເຂົ້າສິນຄ້າ (stock_imports, stock_import_items)" },
+
+    { type: "para", text: "3) List of Reports (8 ລາຍການ):", bold: true },
+    { type: "numbered", prefix: "ກ.", text: "ລາຍງານຂໍ້ມູນສິນຄ້າ (/reports/products)" },
+    { type: "numbered", prefix: "ຂ.", text: "ລາຍງານຂໍ້ມູນພະນັກງານ (/reports/employees)" },
+    { type: "numbered", prefix: "ຄ.", text: "ລາຍງານຂໍ້ມູນການຂາຍ (/reports/sales)" },
+    { type: "numbered", prefix: "ງ.", text: "ລາຍງານຂໍ້ມູນຊຳລະ/ຕິດໜີ້ (/reports/payments)" },
+    { type: "numbered", prefix: "ຈ.", text: "ລາຍງານຂໍ້ມູນການສັ່ງຊື້ (/reports/purchase-orders)" },
+    { type: "numbered", prefix: "ສ.", text: "ລາຍງານຂໍ້ມູນລາຍຮັບ (/reports/income)" },
+    { type: "numbered", prefix: "ຊ.", text: "ລາຍງານຂໍ້ມູນລາຍຈ່າຍ (/reports/expenses)" },
+    { type: "numbered", prefix: "ຍ.", text: "ໃບບິນຊຳລະ/ຕິດໜີ້ (/reports/receipts/[id])" },
+
+    { type: "h3", text: "3.2.3 ຊັບພະຍາກອນທີ່ນຳໃຊ້ພັດທະນາລະບົບ" },
+    { type: "para", text: "1) ທາງດ້ານຮາດແວ (Hardware):", bold: true },
+    { type: "bullet", text: "ຄອມພິວເຕີ 1 ເຄື່ອງ: CPU Core i5/i7, RAM 8GB ຂຶ້ນໄປ, SSD 256GB ຂຶ້ນໄປ, ເຄື່ອງພິມ A4/80mm." },
+    { type: "para", text: "2) ທາງດ້ານຊອບແວ (Software):", bold: true },
+    { type: "bullet", text: "Next.js 15 (App Router), React 19, TypeScript 5, Tailwind CSS v4 + shadcn/ui." },
+    { type: "bullet", text: "Auth.js v5 (Authentication & RBAC), Zod (Validation), Bun 1.3." },
+    { type: "bullet", text: "PostgreSQL 16 (Docker Container) ແລະ Prisma ORM 6." },
+
+    { type: "h3", text: "3.2.4 ແຜນພາບລວມຂອງລະບົບ (Context Diagram)" },
+    { type: "figure", file: "fig-3-3-context-diagram.png", caption: "ຮູບທີ 3.3 ສະແດງແຜນພາບລວມຂອງລະບົບ (Context Diagram)", maxW: 550, maxH: 340 },
+
+    { type: "h3", text: "3.2.5 ແຜນພາບ Process Hierarchy Chart (PHC)" },
+    { type: "figure", file: "fig-3-4-phc.png", caption: "ຮູບທີ 3.4 ສະແດງແຜນພາບ Process Hierarchy Chart", maxW: 550, maxH: 360 },
+
+    { type: "h3", text: "3.2.6 ແຜນພາບກະແສຂໍ້ມູນລະດັບສູນ (DFD Level 0) ແລະ ລະດັບໜຶ່ງ (DFD Level 1)" },
+    { type: "figure", file: "fig-3-5-dfd-level0.png", caption: "ຮູບທີ 3.5 ແຜນພາບກະແສຂໍ້ມູນລະດັບສູນ DFD Level 0", maxW: 550, maxH: 360 },
+    { type: "para", text: "1) DFD Level 1 ຂອງ Process 1.0 (ການຈັດການຂໍ້ມູນພື້ນຖານ):", bold: true },
+    { type: "figure", file: "fig-3-6-dfd-l1-p1.png", caption: "ຮູບທີ 3.6 ແຜນພາບ DFD Level 1 ຂອງ Process 1.0", maxW: 550, maxH: 340 },
+    { type: "para", text: "2) DFD Level 1 ຂອງ Process 2.0 (ການດຳເນີນງານຫຼັກ):", bold: true },
+    { type: "figure", file: "fig-3-7-dfd-l1-p2.png", caption: "ຮູບທີ 3.7 ແຜນພາບ DFD Level 1 ຂອງ Process 2.0", maxW: 550, maxH: 360 },
+    { type: "para", text: "3) DFD Level 1 ຂອງ Process 3.0 (ການສ້າງລາຍງານ ແລະ ພິມໃບບິນ):", bold: true },
+    { type: "figure", file: "fig-3-8-dfd-l1-p3.png", caption: "ຮູບທີ 3.8 ແຜນພາບ DFD Level 1 ຂອງ Process 3.0", maxW: 550, maxH: 360 },
+
+    { type: "h3", text: "3.2.7 ແບບຈຳລອງຄວາມສຳພັນລະຫວ່າງຂໍ້ມູນ (E-R Diagram)" },
+    { type: "figure", file: "fig-3-9-er-diagram.png", caption: "ຮູບທີ 3.9 ແບບຈຳລອງຄວາມສຳພັນລະຫວ່າງຂໍ້ມູນ (E-R Diagram)", maxW: 550, maxH: 380 },
+
+    { type: "h3", text: "3.2.8 Table Mapping Entity-Relation Diagram" },
+    { type: "para", text: "ຕາຕະລາງທີ 3.2 ສະແດງ Table Mapping Entity-Relation Diagram", bold: true },
+    { type: "figure", file: "fig-3-10-table-mapping.png", caption: "ຮູບທີ 3.10 Table Mapping Entity-Relation Diagram", maxW: 550, maxH: 400 },
+
+    { type: "h3", text: "3.2.9 ວັດຈະນານຸກົມຂໍ້ມູນ (Data Dictionary)" },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.3 ວັດຈະນານຸກົມຂໍ້ມູນ employees",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["code", "String", "50", "ລະຫັດພະນັກງານ", "NOT NULL", "UK", "-"],
+        ["name", "String", "255", "ຊື່-ນາມສະກຸນພະນັກງານ", "NOT NULL", "-", "-"],
+        ["position", "String", "100", "ຕຳແໜ່ງງານ", "NOT NULL", "-", "-"],
+        ["phone", "String", "50", "ເບີໂທລະສັບ", "NOT NULL", "-", "-"],
+        ["address", "String", "500", "ທີ່ຢູ່ປັດຈຸບັນ", "NULL", "-", "-"],
+        ["userId", "String", "30", "ບັນຊີເຂົ້າລະບົບ", "NULL", "FK", "users.id"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.4 ວັດຈະນານຸກົມຂໍ້ມູນ customers",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["code", "String", "50", "ລະຫັດລູກຄ້າ", "NOT NULL", "UK", "-"],
+        ["name", "String", "255", "ຊື່ລູກຄ້າ / ຊື່ຮ້ານ", "NOT NULL", "-", "-"],
+        ["phone", "String", "50", "ເບີໂທລະສັບ", "NOT NULL", "-", "-"],
+        ["address", "String", "500", "ທີ່ຢູ່ລູກຄ້າ", "NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.5 ວັດຈະນານຸກົມຂໍ້ມູນ categories",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["code", "String", "50", "ລະຫັດປະເພດສິນຄ້າ", "NOT NULL", "UK", "-"],
+        ["name", "String", "255", "ຊື່ປະເພດສິນຄ້າ", "NOT NULL", "UK", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.6 ວັດຈະນານຸກົມຂໍ້ມູນ products",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["code", "String", "50", "ລະຫັດສິນຄ້າ", "NOT NULL", "UK", "-"],
+        ["barcode", "String", "100", "ລະຫັດບາໂຄ້ດ", "NULL", "UK", "-"],
+        ["name", "String", "255", "ຊື່ສິນຄ້າ", "NOT NULL", "-", "-"],
+        ["categoryId", "String", "30", "ລະຫັດປະເພດສິນຄ້າ", "NOT NULL", "FK", "categories.id"],
+        ["costPrice", "Decimal", "14,2", "ລາຄາຕົ້ນທຶນ (ກີບ)", "NOT NULL", "-", "-"],
+        ["wholesalePrice", "Decimal", "14,2", "ລາຄາຂາຍສົ່ງ (ກີບ)", "NOT NULL", "-", "-"],
+        ["retailPrice", "Decimal", "14,2", "ລາຄາຂາຍຍ່ອຍ (ກີບ)", "NOT NULL", "-", "-"],
+        ["stock", "Int", "11", "ຈຳນວນສິນຄ້າຄົງເຫຼືອ", "NOT NULL", "-", "-"],
+        ["unit", "String", "50", "ຫົວໜ່ວຍນັບ", "NOT NULL", "-", "-"],
+        ["description", "String", "500", "ລາຍລະອຽດສິນຄ້າ", "NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.7 ວັດຈະນານຸກົມຂໍ້ມູນ suppliers",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["code", "String", "50", "ລະຫັດຜູ້ສະໜອງ", "NOT NULL", "UK", "-"],
+        ["name", "String", "255", "ຊື່ຜູ້ສະໜອງ / ບໍລິສັດ", "NOT NULL", "-", "-"],
+        ["phone", "String", "50", "ເບີໂທລະສັບ", "NOT NULL", "-", "-"],
+        ["address", "String", "500", "ທີ່ຢູ່ຜູ້ສະໜອງ", "NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.8 ວັດຈະນານຸກົມຂໍ້ມູນ sales",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["invoiceNo", "String", "50", "ເລກທີໃບບິນຂາຍ", "NOT NULL", "UK", "-"],
+        ["saleDate", "DateTime", "-", "ວັນເວລາທີ່ຂາຍ", "NOT NULL", "-", "-"],
+        ["saleType", "Enum", "20", "ປະເພດຂາຍ (RETAIL/WHOLESALE)", "NOT NULL", "-", "-"],
+        ["paymentStatus", "Enum", "20", "ສະຖານະ (PAID/PARTIAL/CREDIT)", "NOT NULL", "-", "-"],
+        ["customerId", "String", "30", "ລະຫັດລູກຄ້າ", "NULL", "FK", "customers.id"],
+        ["employeeId", "String", "30", "ລະຫັດພະນັກງານຜູ້ຂາຍ", "NULL", "FK", "employees.id"],
+        ["totalAmount", "Decimal", "14,2", "ຍອດເງິນລວມທັງໝົດ", "NOT NULL", "-", "-"],
+        ["paidAmount", "Decimal", "14,2", "ຍອດເງິນທີ່ຊຳລະແລ້ວ", "NOT NULL", "-", "-"],
+        ["debtAmount", "Decimal", "14,2", "ຍອດເງິນຄ້າງຊຳລະ", "NOT NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.9 ວັດຈະນານຸກົມຂໍ້ມູນ sale_items",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["saleId", "String", "30", "ລະຫັດໃບບິນຂາຍ", "NOT NULL", "FK", "sales.id"],
+        ["productId", "String", "30", "ລະຫັດສິນຄ້າ", "NOT NULL", "FK", "products.id"],
+        ["quantity", "Int", "11", "ຈຳນວນທີ່ຂາຍ", "NOT NULL", "-", "-"],
+        ["unitPrice", "Decimal", "14,2", "ລາຄາຂາຍຕໍ່ໜ່ວຍ", "NOT NULL", "-", "-"],
+        ["subtotal", "Decimal", "14,2", "ລາຄາລວມຍ່ອຍ", "NOT NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.10 ວັດຈະນານຸກົມຂໍ້ມູນ payments",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["receiptNo", "String", "50", "ເລກທີໃບຮັບເງິນ", "NOT NULL", "UK", "-"],
+        ["paymentDate", "DateTime", "-", "ວັນເວລາທີ່ຊຳລະ", "NOT NULL", "-", "-"],
+        ["saleId", "String", "30", "ລະຫັດໃບບິນຂາຍ", "NOT NULL", "FK", "sales.id"],
+        ["customerId", "String", "30", "ລະຫັດລູກຄ້າ", "NULL", "FK", "customers.id"],
+        ["employeeId", "String", "30", "ລະຫັດພະນັກງານຜູ້ຮັບ", "NULL", "FK", "employees.id"],
+        ["amount", "Decimal", "14,2", "ຈຳນວນເງິນທີ່ຊຳລະ", "NOT NULL", "-", "-"],
+        ["method", "Enum", "20", "ຊ່ອງທາງ (CASH/TRANSFER)", "NOT NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.11 ວັດຈະນານຸກົມຂໍ້ມູນ purchase_orders",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["poNo", "String", "50", "ເລກທີໃບສັ່ງຊື້", "NOT NULL", "UK", "-"],
+        ["orderDate", "DateTime", "-", "ວັນທີສັ່ງຊື້", "NOT NULL", "-", "-"],
+        ["supplierId", "String", "30", "ລະຫັດຜູ້ສະໜອງ", "NOT NULL", "FK", "suppliers.id"],
+        ["employeeId", "String", "30", "ລະຫັດພະນັກງານຜູ້ສັ່ງ", "NULL", "FK", "employees.id"],
+        ["status", "Enum", "20", "ສະຖານະ (ORDERED/RECEIVED/CANCELLED)", "NOT NULL", "-", "-"],
+        ["totalAmount", "Decimal", "14,2", "ຍອດເງິນສັ່ງຊື້ລວມ", "NOT NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.12 ວັດຈະນານຸກົມຂໍ້ມູນ purchase_order_items",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["purchaseOrderId", "String", "30", "ລະຫັດໃບສັ່ງຊື້", "NOT NULL", "FK", "purchase_orders.id"],
+        ["productId", "String", "30", "ລະຫັດສິນຄ້າ", "NOT NULL", "FK", "products.id"],
+        ["quantity", "Int", "11", "ຈຳນວນທີ່ສັ່ງຊື້", "NOT NULL", "-", "-"],
+        ["unitCost", "Decimal", "14,2", "ລາຄາທຶນຕໍ່ໜ່ວຍ", "NOT NULL", "-", "-"],
+        ["subtotal", "Decimal", "14,2", "ລາຄາລວມຍ່ອຍ", "NOT NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.13 ວັດຈະນານຸກົມຂໍ້ມູນ stock_imports",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["importNo", "String", "50", "ເລກທີໃບນຳເຂົ້າ", "NOT NULL", "UK", "-"],
+        ["importDate", "DateTime", "-", "ວັນທີນຳເຂົ້າສິນຄ້າ", "NOT NULL", "-", "-"],
+        ["purchaseOrderId", "String", "30", "ອ້າງອີງໃບສັ່ງຊື້", "NULL", "FK", "purchase_orders.id"],
+        ["supplierId", "String", "30", "ລະຫັດຜູ້ສະໜອງ", "NOT NULL", "FK", "suppliers.id"],
+        ["employeeId", "String", "30", "ລະຫັດພະນັກງານຜູ້ຮັບ", "NULL", "FK", "employees.id"],
+        ["totalAmount", "Decimal", "14,2", "ຍອດເງິນນຳເຂົ້າລວມ", "NOT NULL", "-", "-"],
+      ],
+    },
+    {
+      type: "table",
+      caption: "ຕາຕະລາງທີ 3.14 ວັດຈະນານຸກົມຂໍ້ມູນ stock_import_items",
+      headers: ddHeaders,
+      colWidths: ddWidths,
+      rows: [
+        ["id", "String", "30", "ລະຫັດອ້າງອີງພາຍໃນ", "NOT NULL", "PK", "-"],
+        ["stockImportId", "String", "30", "ລະຫັດໃບນຳເຂົ້າ", "NOT NULL", "FK", "stock_imports.id"],
+        ["productId", "String", "30", "ລະຫັດສິນຄ້າ", "NOT NULL", "FK", "products.id"],
+        ["quantity", "Int", "11", "ຈຳນວນທີ່ນຳເຂົ້າຈິງ", "NOT NULL", "-", "-"],
+        ["unitCost", "Decimal", "14,2", "ລາຄາຕົ້ນທຶນຕໍ່ໜ່ວຍ", "NOT NULL", "-", "-"],
+        ["subtotal", "Decimal", "14,2", "ລາຄາລວມຍ່ອຍ", "NOT NULL", "-", "-"],
+      ],
+    },
+  ];
+}

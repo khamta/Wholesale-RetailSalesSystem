@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: souksamai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: souksamai_store
+    ports:
+      - "5433:5432"
+    volumes:
+      - souksamai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d souksamai_store"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  souksamai_pgdata:

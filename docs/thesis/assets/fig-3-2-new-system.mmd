@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph Users["ຜູ້ໃຊ້ງານລະບົບ"]
+        Admin["ເຈົ້າຂອງຮ້ານ / ຜູ້ບໍລິຫານ (ADMIN)"]
+        Staff["ພະນັກງານ (USER)"]
+    end
+
+    subgraph WebApp["ເວັບແອັບພລິເຄຊັນ (Next.js 15 + React 19 + Auth.js v5)"]
+        Auth["ກວດສອບສິດ RBAC"]
+        P1["1.0 ຈັດການຂໍ້ມູນພື້ນຖານ"]
+        P2["2.0 ຂາຍ / ຊຳລະໜີ້ / ສັ່ງຊື້ / ນຳເຂົ້າ"]
+        P3["3.0 ລາຍງານ & ພິມໃບບິນ (Print/PDF)"]
+    end
+
+    subgraph DB["ຖານຂໍ້ມູນ"]
+        PG[("PostgreSQL + Prisma ORM")]
+    end
+
+    Admin --> Auth
+    Staff --> Auth
+    Auth --> P1
+    Auth --> P2
+    Auth --> P3
+    P1 <--> PG
+    P2 <--> PG
+    P3 <--> PG

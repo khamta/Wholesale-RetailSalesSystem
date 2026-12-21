@@ -1,0 +1,129 @@
+# ==============================================================================
+# PROJECT BRIEF TEMPLATE — กรอกข้อมูลนี้เพื่อส่งต่อให้ Master Prompt
+# ใช้ได้กับทุกโปรเจกต์สั่งทำ (1 ไฟล์ = 1 โปรเจกต์ + 1 เล่มบทโครงงานจบชั้น)
+# ==============================================================================
+
+project:
+  slug: "souksamai-store"                       # ชื่อโฟลเดอร์ / package name (kebab-case)
+  title_lo: "ລະບົບຈັດການຖານຂໍ້ມູນຮ້ານຂາຍເຄື່ອງສົ່ງ-ຍ່ອຍ ສຸກສະໄໝ"
+  title_en: "Management System of Souksamai Store"
+  academic_year: "2025-2026"
+  defense_date_lo: "17 ມິຖຸນາ 2026"
+  default_locale: "lo"                          # lo | th | en | zh
+  report_language: "lo"                         # ภาษาหลักของเล่มรายงาน (lo หรือ th)
+  auto_run: false                               # true = ทำต่อเนื่องทุก Phase, false = หยุดตรวจหลัง Phase 1
+
+university:
+  name_lo: "ວິທະຍາໄລ ຄຳສີສຸກ ບໍລິຫານທຸລະກິດ"
+  name_en: "Khamsisouk Business Administration College"
+  logo: "assets/kbac-logo.jpg"
+  faculty_lo: "ຄະນະວິສະວະກຳສາດ"
+  faculty_en: "Faculty of Engineering"
+  department_lo: "ພາກວິຊາ ວິສະວະກຳຄອມພິວເຕີ ແລະ ເຕັກໂນໂລຊີຂໍ້ມູນຂ່າວສານ"
+  department_en: "Department of Computer Engineering and Information Technology"
+  degree_lo: "ບົດໂຄງການຈົບຊັ້ນລະດັບຊັ້ນສູງ"
+  degree_en: "Final Project of Higher Diploma"
+  major_lo: "ສາຂາ ວິສະວະກຳຄອມພິວເຕີ"
+  city_lo: "ແຂວງ ຄຳມ່ວນ"
+
+organization:
+  name_lo: "ຮ້ານຂາຍເຄື່ອງສົ່ງ-ຍ່ອຍ ສຸກສະໄໝ"
+  address_lo: "ບ້ານເວີນ ເມືອງທ່າແຂກ ແຂວງຄຳມ່ວນ"
+  phone: "071 810030"
+  business_type: "ຮ້ານຂາຍເຄື່ອງສົ່ງ-ຍ່ອຍ (Wholesale & Retail Store)"
+  brand_color: "#0f766e"                        # สีหลักของแบรนด์สำหรับ src/styles/brand.css
+
+students:
+  - name_lo: "ທ້າວ ຕົວຢ່າງ ໜຶ່ງ"
+    name_en: "Mr. Example ONE"
+    student_id: "FNEN 0001/22"
+    dob_lo: "15 ມັງກອນ 2003"
+    birthplace_lo: "ບ້ານ..., ເມືອງ..., ແຂວງ..."
+    address_lo: "ບ້ານ..., ເມືອງ..., ແຂວງ ຄຳມ່ວນ"
+    education:
+      - "ປີ 2021 ຈົບມັດທະຍົມຕອນປາຍ ທີ່ ມສ ..."
+      - "ປີ 2018 ຈົບມັດທະຍົມຕອນຕົ້ນ ທີ່ ມສ ..."
+      - "ປີ 2014 ຈົບປະຖົມສົມບູນ ທີ່ ໂຮງຮຽນປະຖົມ..."
+    phone: "(+85620) 0000 0000"
+    email: "example1@gmail.com"
+
+advisor:
+  name_lo: "ຮສ. ປທ. ຊື່ອາຈານ ນາມສະກຸນ"
+  name_en: "Assoc.Prof. Advisor NAME, M.Eng"
+
+committee:
+  - name_lo: "ປອ. ປະທານ ກຳມະການ"
+    role_lo: "ປະທານ"
+  - name_lo: "ປທ. ກຳມະການ ໜຶ່ງ"
+    role_lo: "ກຳມະການ"
+  - name_lo: "ປອ. ກຳມະການ ສອງ"
+    role_lo: "ກຳມະການ"
+
+# ------------------------------------------------------------------------------
+# ความต้องการของระบบ (ใช้สร้างทั้ง Web App + บทที่ 1, 3, 4, 5)
+# ------------------------------------------------------------------------------
+current_problems:
+  - "ບັນທຶກຂໍ້ມູນສິນຄ້າ ແລະ ການຂາຍດ້ວຍເຈ້ຍ ເຮັດໃຫ້ຊັກຊ້າ ແລະ ຂໍ້ມູນອາດສູນຫາຍ"
+  - "ການຄິດໄລ່ໃບບິນ ແລະ ສະຫຼຸບລາຍຮັບ-ລາຍຈ່າຍປະຈຳວັນ/ເດືອນ ມັກເກີດຄວາມຜິດພາດ"
+  - "ບໍ່ສາມາດກວດສອບຈຳນວນສິນຄ້າຄົງເຫຼືອໄດ້ທັນທີ"
+  - "ການຕິດຕາມລູກຄ້າຕິດໜີ້ ແລະ ການຊຳລະເງິນມີຄວາມຫຍຸ້ງຍາກ"
+
+roles:
+  - code: "ADMIN"
+    name_lo: "ເຈົ້າຂອງຮ້ານ / ຜູ້ບໍລິຫານ"
+    permissions:
+      - "ຈັດການຂໍ້ມູນພື້ນຖານທັງໝົດ (ພະນັກງານ, ລູກຄ້າ, ສິນຄ້າ, ປະເພດສິນຄ້າ, ຜູ້ສະໜອງ)"
+      - "ສັ່ງຊື້ສິນຄ້າ, ນຳເຂົ້າສິນຄ້າ, ຂາຍສິນຄ້າ, ຮັບຊຳລະໜີ້"
+      - "ຈັດການບັນຊີຜູ້ໃຊ້ລະບົບ (ເພີ່ມ/ແກ້ໄຂ/ລຶບຜູ້ໃຊ້, ກຳນົດສິດ Role, ຣີເຊັດລະຫັດຜ່ານ)"
+      - "ເບິ່ງ ແລະ ພິມລາຍງານທັງໝົດ + ກວດສອບປະຫວັດການໃຊ້ງານ (Audit Logs)"
+  - code: "USER"
+    name_lo: "ພະນັກງານ"
+    permissions:
+      - "ຂາຍສິນຄ້າ (ສົ່ງ/ຍ່ອຍ), ອອກໃບບິນ, ຮັບຊຳລະເງິນ"
+      - "ກວດສອບຂໍ້ມູນສິນຄ້າຄົງເຫຼືອ ແລະ ລູກຄ້າ"
+      - "ເບິ່ງລາຍງານການຂາຍ ແລະ ການຊຳລະເງິນ"
+
+modules:
+  # กลุ่ม 1.0: จัดการข้อมูลพื้นฐาน (Master Data CRUD — สร้างด้วย bun run new:module)
+  master_data:
+    - name: "employees"
+      label_lo: "ຈັດການຂໍ້ມູນພະນັກງານ"
+      fields: ["code", "name", "position", "phone", "address"]
+    - name: "customers"
+      label_lo: "ຈັດການຂໍ້ມູນລູກຄ້າ"
+      fields: ["code", "name", "phone", "address"]
+    - name: "categories"
+      label_lo: "ຈັດການຂໍ້ມູນປະເພດສິນຄ້າ"
+      fields: ["code", "name"]
+    - name: "products"
+      label_lo: "ຈັດການຂໍ້ມູນສິນຄ້າ"
+      fields: ["code", "barcode", "name", "categoryId", "costPrice", "wholesalePrice", "retailPrice", "stock", "unit", "description"]
+    - name: "suppliers"
+      label_lo: "ຈັດການຂໍ້ມູນຜູ້ສະໜອງ"
+      fields: ["code", "name", "phone", "address"]
+
+  # กลุ่ม 2.0: การดำเนินงานหลัก (Transactions / Workflows)
+  transactions:
+    - name: "sales"
+      label_lo: "ການຂາຍສິນຄ້າ (ຂາຍສົ່ງ / ຂາຍຍ່ອຍ)"
+      notes: "ຮອງຮັບເລືອກລູກຄ້າ, ສະແກນ/ຄົ້ນຫາສິນຄ້າ, ສະຖານະ PAY/CREDIT, ຕັດສະຕັອກອັດຕະໂນມັດ, ພິມໃບບິນ"
+    - name: "payments"
+      label_lo: "ການຊຳລະເງິນ / ຕິດໜີ້"
+      notes: "ຄົ້ນຫາບິນຕິດໜີ້, ຊຳລະບາງສ່ວນ ຫຼື ຄົບຈຳນວນ, ພິມໃບບິນຊຳລະ"
+    - name: "purchase-orders"
+      label_lo: "ການສັ່ງຊື້ສິນຄ້າ"
+      notes: "ສ້າງໃບສັ່ງຊື້ໄປຫາຜູ້ສະໜອງ ແລະ ພິມໃບສັ່ງຊື້"
+    - name: "stock-imports"
+      label_lo: "ການນຳເຂົ້າສິນຄ້າ"
+      notes: "ອ້າງອີງໃບສັ່ງຊື້, ບັນທຶກຕົ້ນທຶນ ແລະ ເພີ່ມສະຕັອກອັດຕະໂນມັດ"
+
+  # กลุ่ม 3.0: รายงานและเอกสารพร้อมพิมพ์ (Printable Reports)
+  reports:
+    - "ລາຍງານຂໍ້ມູນສິນຄ້າ"
+    - "ລາຍງານຂໍ້ມູນພະນັກງານ"
+    - "ລາຍງານຂໍ້ມູນການຂາຍ"
+    - "ລາຍງານຂໍ້ມູນຊຳລະ/ຕິດໜີ້"
+    - "ລາຍງານຂໍ້ມູນການສັ່ງຊື້"
+    - "ລາຍງານຂໍ້ມູນລາຍຮັບ"
+    - "ລາຍງານຂໍ້ມູນລາຍຈ່າຍ"
+    - "ໃບບິນຊຳລະ/ຕິດໜີ້"

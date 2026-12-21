@@ -1,0 +1,23 @@
+{
+  "01-intro": "4a239d350d9bc962",
+  "02-login": "244f70bd437722bf",
+  "03-dashboard": "58e25707048e5ac9",
+  "04-ch1-master": "cae1a11386e71f1e",
+  "05-employees": "ce1878b86bc30ee8",
+  "06-customers": "a9822503561e6f52",
+  "07-categories": "867ad6c1eb108bba",
+  "08-products": "ad589a867433eb99",
+  "09-suppliers": "b6b514e596b18260",
+  "10-ch2-transactions": "256e74f2dd99c3f2",
+  "11-sales-demo": "2aeef45deba2f321",
+  "12-payments-demo": "7fb8ba10e2bba3c1",
+  "13-po-demo": "916b381a5c1fd9c4",
+  "14-imports-demo": "436df4b69d9dab4f",
+  "15-ch3-reports": "230ebeb62c6073b1",
+  "16-reports-master": "bc9714f68000f128",
+  "17-reports-sales-payments": "4fb23edc95f482b7",
+  "18-reports-po-finance": "5a41e2478cdf7166",
+  "19-receipt-audit": "ef696c64d9862004",
+  "20-staff-rbac": "1fd7c5095ffe9241",
+  "21-outro": "2c00b2200268df04"
+}

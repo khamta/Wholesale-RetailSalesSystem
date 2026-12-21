@@ -1,0 +1,41 @@
+flowchart LR
+    Staff["ພະນັກງານ / ເຈົ້າຂອງຮ້ານ"]
+    Customer["ລູກຄ້າ"]
+    Supplier["ຜູ້ສະໜອງ"]
+
+    P21(("2.1 ການຂາຍ\nສິນຄ້າ"))
+    P22(("2.2 ການຊຳລະ\nເງິນ/ຕິດໜີ້"))
+    P23(("2.3 ການສັ່ງຊື້\nສິນຄ້າ"))
+    P24(("2.4 ການນຳເຂົ້າ\nສິນຄ້າ"))
+
+    D2[("D2 customers")]
+    D4[("D4 products")]
+    D5[("D5 suppliers")]
+    D6[("D6 sales")]
+    D7[("D7 payments")]
+    D8[("D8 purchase_orders")]
+    D9[("D9 stock_imports")]
+
+    Staff --> P21
+    Customer --> P21
+    D2 --> P21
+    D4 <-->|"ກວດ & ຕັດສະຕັອກ"| P21
+    P21 --> D6
+    P21 --> D7
+
+    Customer --> P22
+    Staff --> P22
+    D6 <-->|"ອັບເດດຍອດໜີ້"| P22
+    P22 --> D7
+
+    Staff --> P23
+    D5 --> P23
+    D4 --> P23
+    P23 --> D8
+    P23 -->|"ໃບສັ່ງຊື້"| Supplier
+
+    Supplier -->|"ສິນຄ້າ"| P24
+    Staff --> P24
+    D8 <-->|"ອັບເດດ RECEIVED"| P24
+    P24 -->|"ເພີ່ມສະຕັອກ"| D4
+    P24 --> D9

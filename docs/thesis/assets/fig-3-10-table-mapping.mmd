@@ -1,0 +1,119 @@
+erDiagram
+    employees {
+        String id PK
+        String code UK
+        String name
+        String position
+        String phone
+        String address
+        String userId FK
+    }
+    customers {
+        String id PK
+        String code UK
+        String name
+        String phone
+        String address
+    }
+    categories {
+        String id PK
+        String code UK
+        String name UK
+    }
+    products {
+        String id PK
+        String code UK
+        String barcode UK
+        String name
+        String categoryId FK
+        Decimal costPrice
+        Decimal wholesalePrice
+        Decimal retailPrice
+        Int stock
+        String unit
+    }
+    suppliers {
+        String id PK
+        String code UK
+        String name
+        String phone
+        String address
+    }
+    sales {
+        String id PK
+        String invoiceNo UK
+        DateTime saleDate
+        SaleType saleType
+        PaymentStatus paymentStatus
+        String customerId FK
+        String employeeId FK
+        Decimal totalAmount
+        Decimal paidAmount
+        Decimal debtAmount
+    }
+    sale_items {
+        String id PK
+        String saleId FK
+        String productId FK
+        Int quantity
+        Decimal unitPrice
+        Decimal subtotal
+    }
+    payments {
+        String id PK
+        String receiptNo UK
+        DateTime paymentDate
+        String saleId FK
+        String customerId FK
+        String employeeId FK
+        Decimal amount
+        PaymentMethod method
+    }
+    purchase_orders {
+        String id PK
+        String poNo UK
+        DateTime orderDate
+        String supplierId FK
+        String employeeId FK
+        POStatus status
+        Decimal totalAmount
+    }
+    purchase_order_items {
+        String id PK
+        String purchaseOrderId FK
+        String productId FK
+        Int quantity
+        Decimal unitCost
+        Decimal subtotal
+    }
+    stock_imports {
+        String id PK
+        String importNo UK
+        DateTime importDate
+        String purchaseOrderId FK
+        String supplierId FK
+        String employeeId FK
+        Decimal totalAmount
+    }
+    stock_import_items {
+        String id PK
+        String stockImportId FK
+        String productId FK
+        Int quantity
+        Decimal unitCost
+        Decimal subtotal
+    }
+
+    categories ||--o{ products : categoryId
+    customers ||--o{ sales : customerId
+    employees ||--o{ sales : employeeId
+    sales ||--|{ sale_items : saleId
+    products ||--o{ sale_items : productId
+    sales ||--o{ payments : saleId
+    suppliers ||--o{ purchase_orders : supplierId
+    purchase_orders ||--|{ purchase_order_items : purchaseOrderId
+    products ||--o{ purchase_order_items : productId
+    purchase_orders ||--o{ stock_imports : purchaseOrderId
+    suppliers ||--o{ stock_imports : supplierId
+    stock_imports ||--|{ stock_import_items : stockImportId
+    products ||--o{ stock_import_items : productId
