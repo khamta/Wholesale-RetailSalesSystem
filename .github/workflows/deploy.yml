@@ -140,8 +140,16 @@ jobs:
           docker logout ghcr.io
           # migrate ຕ້ອງຈົບສຳເລັດກ່ອນ app ເລີ່ມ — ຖ້າ migration ພັງ up ຈະລົ້ມ ໃຫ້ເບິ່ງ log ຂອງ migrate
           docker compose up -d --remove-orphans || { docker compose logs --tail 80 migrate; exit 1; }
-          # Caddyfile ເປັນ bind mount — compose ບໍ່ recreate caddy ເມື່ອໄຟລ໌ປ່ຽນ ຈຶ່ງສັ່ງ reload ເອງ
-          docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+          # Caddyfile ເປັນ bind mount — compose ບໍ່ recreate caddy ເມື່ອໄຟລ໌ປ່ຽນ ຈຶ່ງສັ່ງ reload ເອງ (ລໍຖ້າ admin API ພ້ອມໃນຄັ້ງແລກ)
+          for i in $(seq 1 10); do
+            if docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile 2>/dev/null; then
+              break
+            fi
+            if [ "$i" -eq 10 ]; then
+              docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+            fi
+            sleep 1
+          done
           # ບັນທຶກ image ທີ່ deploy ລ່າສຸດ — restart/`docker compose up` ດ້ວຍມືພາຍຫຼັງຈະໄດ້ຕົວດຽວກັນ
           if grep -q "^APP_IMAGE=" .env; then
             sed -i "s|^APP_IMAGE=.*|APP_IMAGE=\"$APP_IMAGE\"|" .env
