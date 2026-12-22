@@ -28,7 +28,7 @@ export default async function PaymentsReportPage() {
       <div className="space-y-6">
         <div>
           <h3 className="mb-2 text-xs font-bold text-slate-800">1. ລາຍການບິນຄ້າງຊຳລະ (ຕິດໜີ້)</h3>
-          <table className="w-full border border-slate-300 text-left text-xs">
+          <table className="w-full min-w-[640px] print:min-w-0 border border-slate-300 text-left text-xs">
             <thead className="bg-slate-100 font-bold">
               <tr>
                 <th className="border border-slate-300 px-2.5 py-2 text-center w-10">ລ/ດ</th>
@@ -66,7 +66,7 @@ export default async function PaymentsReportPage() {
 
         <div>
           <h3 className="mb-2 text-xs font-bold text-slate-800">2. ປະຫວັດການຮັບຊຳລະເງິນ</h3>
-          <table className="w-full border border-slate-300 text-left text-xs">
+          <table className="w-full min-w-[640px] print:min-w-0 border border-slate-300 text-left text-xs">
             <thead className="bg-slate-100 font-bold">
               <tr>
                 <th className="border border-slate-300 px-2.5 py-2 text-center w-10">ລ/ດ</th>

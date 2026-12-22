@@ -1,0 +1,5 @@
+file 'D:/All/myProjects/GraduationSystemTemplate/docs/thesis/video-pptx-tmp/frames/slide-05-cue-1.png'
+duration 11.685
+file 'D:/All/myProjects/GraduationSystemTemplate/docs/thesis/video-pptx-tmp/frames/slide-05-cue-2.png'
+duration 12.035
+file 'D:/All/myProjects/GraduationSystemTemplate/docs/thesis/video-pptx-tmp/frames/slide-05-cue-2.png'

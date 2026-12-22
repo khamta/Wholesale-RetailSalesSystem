@@ -20,11 +20,11 @@ export default async function AuditLogsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-slate-900">{t("nav.auditLogs")}</h1>
+      <h1 className="text-lg sm:text-xl font-bold text-slate-900">{t("nav.auditLogs")}</h1>
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+          <table className="w-full min-w-[600px] text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 whitespace-nowrap">
               <tr>
                 <th className="px-4 py-3">ວັນເວລາ</th>
                 <th className="px-4 py-3">ຜູ້ໃຊ້ງານ</th>

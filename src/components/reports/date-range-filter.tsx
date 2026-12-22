@@ -36,7 +36,7 @@ export function DateRangeFilter({
   };
 
   return (
-    <form onSubmit={apply} className="flex flex-wrap items-end gap-3">
+    <form onSubmit={apply} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end">
       <div>
         <Label>{t("common.fromDate")}</Label>
         <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
@@ -46,7 +46,7 @@ export function DateRangeFilter({
         <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
       </div>
       {statusOptions && (
-        <div className="min-w-[160px]">
+        <div className="sm:col-span-2 lg:min-w-[160px]">
           <Label>{t("sales.status")}</Label>
           <Select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">{t("common.all")}</option>
@@ -58,12 +58,14 @@ export function DateRangeFilter({
           </Select>
         </div>
       )}
-      <Button type="submit" size="sm">
-        {t("common.filter")}
-      </Button>
-      <Button type="button" variant="outline" size="sm" onClick={reset}>
-        {t("common.reset")}
-      </Button>
+      <div className="flex items-center gap-2 sm:col-span-2 lg:w-auto">
+        <Button type="submit" size="sm" className="flex-1 lg:flex-none">
+          {t("common.filter")}
+        </Button>
+        <Button type="button" variant="outline" size="sm" onClick={reset} className="flex-1 lg:flex-none">
+          {t("common.reset")}
+        </Button>
+      </div>
     </form>
   );
 }

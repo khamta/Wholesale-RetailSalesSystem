@@ -42,9 +42,9 @@ function hashText(text: string): string {
   return createHash("sha256").update(`${LAO_VOICE}:${text}`).digest("hex").slice(0, 16);
 }
 
-async function synthesizeOne(text: string, outFile: string, retries = 3): Promise<void> {
+async function synthesizeOne(text: string, outFile: string, retries = 5): Promise<void> {
   for (let attempt = 1; attempt <= retries; attempt++) {
-    const tts = new MsEdgeTTS({ connectionTimeoutMs: 15000, synthesisTimeoutMs: 30000 });
+    const tts = new MsEdgeTTS({ connectionTimeoutMs: 20000, synthesisTimeoutMs: 45000 });
     try {
       await tts.setMetadata(LAO_VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
       const { audioStream } = tts.toStream(text, { rate: "+4%" });
@@ -64,7 +64,7 @@ async function synthesizeOne(text: string, outFile: string, retries = 3): Promis
     } catch (err) {
       tts.close();
       if (attempt === retries) throw err;
-      await new Promise((r) => setTimeout(r, 1000 * attempt));
+      await new Promise((r) => setTimeout(r, 1500 * attempt));
     }
   }
 }
@@ -104,6 +104,7 @@ export async function generateAllNarration(
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), "utf-8");
     results.set(scene.id, { sceneId: scene.id, filePath, durationMs });
     console.log(`done (${(durationMs / 1000).toFixed(2)}s)`);
+    await new Promise((r) => setTimeout(r, 350));
   }
 
   return results;

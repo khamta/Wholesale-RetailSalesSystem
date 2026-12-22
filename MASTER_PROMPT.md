@@ -149,6 +149,8 @@ theme:
 - **Database Schema & Seed Data:** ออกแบบฐานข้อมูลแบบสัมพันธ์ (3NF) มี Core Tables (`users`, `audit_logs`) + Domain Tables ครบตามโมดูล พร้อมสคริปต์ Seed ข้อมูลตัวอย่างภาษาลาว/ภาษาหลักที่สมจริงครบทุกตาราง
 - **Validation & ACID Transactions:** ตรวจสอบ Input ทุกฟอร์ม และรันธุรกรรมที่เกี่ยวข้องกัน (เช่น ตัด/เพิ่มสต็อก, อัปเดตยอดหนี้, จอง/เช็กอิน) ภายใน Database Transaction เสมอ
 - **Theme Consistency (`THEME_CONFIG`):** สร้างไฟล์ Theme/Colors กลางในแอปของภาษานั้น ๆ (เช่น `src/styles/brand.css` สำหรับ Web, `Theme/AppTheme.cs` สำหรับ C# WinApp, `lib/theme/app_theme.dart` สำหรับ Flutter) ให้สีตรงกับ `THEME_CONFIG` 100%
+- **System Icon & Brand Identity (Icon ລະບົບ):** ออกแบบและสร้างไอคอนประจำระบบ (Custom SVG/Vector Icon) ที่สื่อถึงธุรกิจและใช้สีจาก `THEME_CONFIG` ให้ครบทุกจุด (Web: `public/icon.svg`, `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `src/app/manifest.ts` และ `BrandLogo` ใน Sidebar/Login; C# WinApp: `app.ico` ผูกใน `.csproj` และทุก Form; Mobile: Adaptive Launcher Icons ครบขนาด)
+- **Mobile-First Responsive Design (ຮອງຮັບມືຖື 100%):** สำหรับ Web App ทุกหน้าจอ (Login, Dashboard, Master Data, Transactions, Reports, User Management, Modal Forms) ต้องรองรับการใช้งานบนมือถือ แท็บเล็ต และเดสก์ท็อปอย่างสมบูรณ์ (360px–1440px+): มี Mobile Slide-over Drawer Sidebar + ปุ่ม Hamburger, Header ไม่ล้นจอ, ตารางและรายงานเลื่อนแนวนอนได้ (`overflow-x-auto`) โดยไม่เสียการพิมพ์ A4, ฟอร์มใน Modal ปรับเป็น 1 คอลัมน์บนมือถือ (`grid-cols-1 sm:grid-cols-2/3`) และไม่เกิด Horizontal Overflow ทั้งหน้า
 - **i18n & Audit Logging:** รองรับการสลับภาษา (ตามที่กำหนดใน Brief เช่น `lo`, `th`, `en`, `zh`) และบันทึก `AuditLog` ทุกการ Create / Update / Delete / Transaction สำคัญ
 - **Universal Doc Export Pipeline (ใช้เหมือนกันทุกโปรเจกต์):** แม้ตัวแอปจะเป็น C#, Flutter, PHP, Python หรือ Java ให้ใช้สคริปต์ Node/Bun ในโฟลเดอร์ `scripts/thesis/` (`docx`, `playwright-core`, `pdf-lib`, `pptxgenjs`, `yaml`) เพื่อสร้าง `.docx`, `.pdf`, `.pptx` และแผนภาพมาตรฐานเดียวกัน 100%
 
@@ -216,12 +218,12 @@ theme:
 
 ### Phase 2: สร้างโครงสร้างโปรเจกต์ ฐานข้อมูล และระบบพื้นฐาน (Core Setup)
 1. ตั้งค่าโปรเจกต์ตามภาษา/แพลตฟอร์มที่เลือก (เช่น Next.js, C# `.sln`/`.csproj`, Flutter `pubspec.yaml`, Laravel, Django ฯลฯ) พร้อม `docker-compose.yml` (ถ้าใช้ DB container) และ `.env` / `appsettings.json`
-2. สร้างไฟล์ Theme กลางจาก `THEME_CONFIG` (เช่น `src/styles/brand.css` สำหรับ Web, `Theme/AppTheme.cs` สำหรับ C# WinApp, `lib/theme/app_theme.dart` สำหรับ Flutter) เพื่อควบคุมสี Box, Table, Header และปุ่มทั่วทั้งแอป
+2. สร้างไฟล์ Theme กลางจาก `THEME_CONFIG` (เช่น `src/styles/brand.css` สำหรับ Web, `Theme/AppTheme.cs` สำหรับ C# WinApp, `lib/theme/app_theme.dart` สำหรับ Flutter) พร้อมสร้างชุดไอคอนประจำระบบ (System Icon: `icon.svg`, `favicon.ico`, `apple-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.ts`, `BrandLogo` หรือ `app.ico`/Launcher Icon) ให้สอดคล้องกับ `THEME_CONFIG`
 3. สร้าง Database Schema, Migration และสคริปต์ Seed ข้อมูลตัวอย่างภาษาลาว/ภาษาหลักที่สมจริงครบทุกตาราง + บัญชี Admin/User
 4. สร้างระบบ Authentication + RBAC Guard + AuditLog Service + ระบบหลายภาษา (i18n)
 
 ### Phase 3: พัฒนาโมดูลแอปพลิเคชันทั้งหมด (Application Implementation)
-1. **Layout & Navigation**: เมนูหลัก (Sidebar สำหรับ Web/Desktop หรือ Drawer/BottomNav สำหรับ Mobile) แบ่ง 3 กลุ่มชัดเจน (`1.0 ຂໍ້ມູນພື້ນຖານ`, `2.0 ການດຳເນີນງານຫຼັກ`, `3.0 ລາຍງານ & ພິມເອກະສານ`) + แถบหัวแสดงชื่อองค์กร/ที่อยู่/เบอร์โทร + ตัวสลับภาษา — ใช้สไตล์และสีจาก `THEME_CONFIG`
+1. **Layout & Navigation (Responsive Desktop + Mobile):** เมนูหลัก (Sidebar ถาวรบน Desktop + Slide-over Drawer พร้อมปุ่ม Hamburger บนมือถือสำหรับ Web, หรือ Drawer/BottomNav สำหรับ Mobile App) แบ่ง 3 กลุ่มชัดเจน (`1.0 ຂໍ້ມູນພື້ນຖານ`, `2.0 ການດຳເນີນງານຫຼັກ`, `3.0 ລາຍງານ & ພິມເອກະສານ`) + แถบหัวแสดงชื่อองค์กร/ที่อยู่/เบอร์โทร + ตัวสลับภาษา — ใช้สไตล์และสีจาก `THEME_CONFIG` และรองรับหน้าจอมือถือ 360px ขึ้นไปโดยไม่ล้นจอ
 2. **Dashboard**: การ์ด KPI 4 ใบ (Real-time จากฐานข้อมูล), รายการธุรกรรมล่าสุด, รายการแจ้งเตือนสำคัญ (เช่น สต็อกต่ำ/ค้างชำระ/ใกล้ครบกำหนด)
 3. **กลุ่ม 1.0 Master Data**: ทุกโมดูลต้องมี CRUD ครบ (Create, Read, Update, Delete), ค้นหา (Search), แบ่งหน้า/กรองข้อมูล, ฟอร์มเพิ่ม-แก้ไขพร้อม Validation, Confirm Dialog ก่อนลบ และบันทึก `AuditLog`
 4. **กลุ่ม 2.0 Transactions**:
@@ -326,6 +328,8 @@ theme:
 - [ ] `thesis:docx` สร้าง `docs/thesis/export/<slug>-thesis.docx` สำเร็จ (เปิดแก้แผนภาพใน Word ได้)
 - [ ] `thesis:pdf` สร้าง `docs/thesis/export/<slug>-thesis.pdf` สำเร็จ (เลขหน้าโรมัน/อารบิกตรงกับสารบัญ 100%)
 - [ ] `thesis:slides` สร้าง `docs/thesis/export/<slug>-presentation.pptx` สำเร็จ (แผนภาพแก้ไขได้ใน PowerPoint และสี/สไตล์ตรงตาม `THEME_CONFIG`)
+- [ ] สร้างไอคอนประจำระบบ (System Icon: Favicon, Apple Touch Icon, PWA Icons, Manifest และ BrandLogo / App Icon ตามแพลตฟอร์ม) สอดคล้องกับ `THEME_CONFIG`
+- [ ] หน้าจอ Web App รองรับ Responsive เต็มรูปแบบทั้งมือถือ แท็บเล็ต และเดสก์ท็อป (Mobile Drawer Sidebar, ตาราง/รายงานเลื่อนแนวนอนได้, Modal Form ปรับคอลัมน์อัตโนมัติ)
 - [ ] สีและสไตล์ของ **Box, Table, Header และ Slide** ในตัวแอป, DOCX, PDF และ PPTX สอดคล้องกัน 100% ตาม `THEME_CONFIG`
 
 ---

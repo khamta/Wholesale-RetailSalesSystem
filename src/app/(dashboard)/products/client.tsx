@@ -177,8 +177,8 @@ export function ProductsClient({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-slate-900">{t("products.title")}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-lg sm:text-xl font-bold text-slate-900">{t("products.title")}</h1>
         {role === "ADMIN" && (
           <Button onClick={openCreate}>
             <Plus className="h-4 w-4" />
@@ -202,7 +202,7 @@ export function ProductsClient({
         maxWidth="max-w-xl"
       >
         <form onSubmit={handleSubmit} className="space-y-3">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <Label>{t("products.code")} *</Label>
               <Input required value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="PRD-011" />
@@ -216,7 +216,7 @@ export function ProductsClient({
             <Label>{t("products.name")} *</Label>
             <Input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <Label>{t("products.category")} *</Label>
               <Select required value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: e.target.value })}>
@@ -242,7 +242,7 @@ export function ProductsClient({
               <Input required value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} />
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <Label>{t("products.costPrice")} *</Label>
               <AmountInput value={form.costPrice} onChange={(v) => setForm({ ...form, costPrice: v })} />

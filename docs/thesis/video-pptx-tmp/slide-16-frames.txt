@@ -1,0 +1,3 @@
+file 'D:/All/myProjects/GraduationSystemTemplate/docs/thesis/video-pptx-tmp/frames/slide-16-cue-1.png'
+duration 17.530
+file 'D:/All/myProjects/GraduationSystemTemplate/docs/thesis/video-pptx-tmp/frames/slide-16-cue-1.png'

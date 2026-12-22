@@ -79,17 +79,17 @@ export function PaymentsClient({
   };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-900">{t("payments.title")}</h1>
+    <div className="space-y-5 sm:space-y-6">
+      <h1 className="text-lg sm:text-xl font-bold text-slate-900">{t("payments.title")}</h1>
 
       {/* Outstanding Credit Invoices */}
       <Card className="overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-3.5">
+        <div className="border-b border-slate-200 px-4 sm:px-5 py-3.5">
           <h2 className="text-sm font-bold text-slate-900">{t("payments.outstanding")}</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 whitespace-nowrap">
               <tr>
                 <th className="px-4 py-3">{t("sales.invoiceNo")}</th>
                 <th className="px-4 py-3">{t("sales.date")}</th>
@@ -132,12 +132,12 @@ export function PaymentsClient({
 
       {/* Payment History */}
       <Card className="overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-3.5">
+        <div className="border-b border-slate-200 px-4 sm:px-5 py-3.5">
           <h2 className="text-sm font-bold text-slate-900">{t("payments.history")}</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 whitespace-nowrap">
               <tr>
                 <th className="px-4 py-3">{t("payments.receiptNo")}</th>
                 <th className="px-4 py-3">{t("sales.invoiceNo")}</th>

@@ -39,10 +39,10 @@ export function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-teal-50 via-slate-50 to-emerald-50 p-4">
-      <Card className="w-full max-w-md p-8 shadow-lg">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-teal-50 via-slate-50 to-emerald-50 p-3 sm:p-4">
+      <Card className="w-full max-w-md p-5 sm:p-8 shadow-lg">
         <div className="mb-6 flex flex-col items-center text-center">
-          <BrandLogo />
+          <BrandLogo size="lg" />
           <h1 className="mt-4 text-xl font-bold text-slate-900">{t("auth.loginTitle")}</h1>
           <p className="mt-1 text-xs text-slate-500">{t("auth.loginDesc")}</p>
         </div>

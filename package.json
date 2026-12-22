@@ -15,12 +15,14 @@
     "db:push": "prisma db push",
     "db:seed": "bun prisma/seed.ts",
     "db:studio": "prisma studio",
+    "icons:generate": "bun scripts/generate-icons.ts",
     "thesis:diagrams": "node scripts/thesis-render-diagrams.ts",
     "thesis:screenshots": "node --env-file=.env scripts/thesis-capture-screenshots.ts",
     "thesis:docx": "bun scripts/thesis-export-docx.ts",
     "thesis:pdf": "node scripts/thesis-export-pdf.ts",
     "thesis:slides": "bun scripts/thesis-export-pptx.ts",
     "thesis:video": "node --env-file=.env scripts/thesis-video-manual.ts",
+    "thesis:video-pptx": "node scripts/thesis-video-pptx.ts",
     "thesis:export": "node scripts/thesis-render-diagrams.ts && node --env-file=.env scripts/thesis-capture-screenshots.ts && bun scripts/thesis-export-docx.ts && node scripts/thesis-export-pdf.ts"
   },
   "dependencies": {

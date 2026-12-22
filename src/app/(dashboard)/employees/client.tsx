@@ -117,8 +117,8 @@ export function EmployeesClient({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-slate-900">{t("employees.title")}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-lg sm:text-xl font-bold text-slate-900">{t("employees.title")}</h1>
         <Button onClick={openCreate}>
           <Plus className="h-4 w-4" />
           {t("common.add")}
@@ -139,7 +139,7 @@ export function EmployeesClient({
         title={editing ? `${t("common.edit")} — ${t("employees.title")}` : `${t("common.add")} — ${t("employees.title")}`}
       >
         <form onSubmit={handleSubmit} className="space-y-3">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <Label>{t("employees.code")} *</Label>
               <Input required value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="EMP-004" />

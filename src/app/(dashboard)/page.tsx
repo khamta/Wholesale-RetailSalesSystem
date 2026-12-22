@@ -63,25 +63,27 @@ export default async function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t("dashboard.title")}</h1>
-        <p className="text-sm text-slate-500">{t("app.subtitle")}</p>
+        <h1 className="text-xl sm:text-2xl font-bold text-slate-900">{t("dashboard.title")}</h1>
+        <p className="text-xs sm:text-sm text-slate-500">{t("app.subtitle")}</p>
       </div>
 
       {/* KPI Grid */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
-            <Card key={kpi.label} className="p-5">
-              <div className="flex items-start justify-between">
-                <div>
+            <Card key={kpi.label} className="p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
                   <p className="text-xs font-semibold text-slate-500">{kpi.label}</p>
-                  <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">{kpi.value}</p>
+                  <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold text-slate-900 tabular-nums break-words">
+                    {kpi.value}
+                  </p>
                   <p className="mt-1 text-xs text-slate-400">{kpi.sub}</p>
                 </div>
-                <div className={`rounded-lg p-2.5 ${kpi.color}`}>
+                <div className={`shrink-0 rounded-lg p-2 sm:p-2.5 ${kpi.color}`}>
                   <Icon className="h-5 w-5" />
                 </div>
               </div>
@@ -90,12 +92,12 @@ export default async function DashboardPage() {
         })}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
         {/* Recent Sales */}
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 sm:px-5 py-3.5">
             <h2 className="text-sm font-bold text-slate-900">{t("dashboard.recentSales")}</h2>
-            <Link href="/sales" className="text-xs font-semibold text-teal-700 hover:underline">
+            <Link href="/sales" className="shrink-0 text-xs font-semibold text-teal-700 hover:underline">
               {t("nav.sales")} →
             </Link>
           </div>
@@ -104,19 +106,19 @@ export default async function DashboardPage() {
               <p className="p-6 text-center text-sm text-slate-400">{t("common.noData")}</p>
             ) : (
               recentSales.map((sale) => (
-                <div key={sale.id} className="flex items-center justify-between px-5 py-3 text-sm">
-                  <div>
+                <div key={sale.id} className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 text-sm">
+                  <div className="min-w-0">
                     <Link
                       href={`/reports/receipts/${sale.id}`}
                       className="font-semibold text-teal-700 hover:underline"
                     >
                       {sale.invoiceNo}
                     </Link>
-                    <p className="text-xs text-slate-500">
+                    <p className="truncate text-xs text-slate-500">
                       {sale.customer?.name ?? t("sales.walkIn")} · {formatDateTime(sale.saleDate)}
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="shrink-0 text-right">
                     <p className="font-semibold text-slate-900 tabular-nums">
                       {formatLAK(toNumber(sale.totalAmount))}
                     </p>
@@ -144,9 +146,9 @@ export default async function DashboardPage() {
 
         {/* Low Stock */}
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 sm:px-5 py-3.5">
             <h2 className="text-sm font-bold text-slate-900">{t("dashboard.lowStockList")}</h2>
-            <Link href="/products" className="text-xs font-semibold text-teal-700 hover:underline">
+            <Link href="/products" className="shrink-0 text-xs font-semibold text-teal-700 hover:underline">
               {t("nav.products")} →
             </Link>
           </div>
@@ -155,14 +157,14 @@ export default async function DashboardPage() {
               <p className="p-6 text-center text-sm text-slate-400">{t("common.noData")}</p>
             ) : (
               lowStockProducts.map((p) => (
-                <div key={p.id} className="flex items-center justify-between px-5 py-3 text-sm">
-                  <div>
-                    <p className="font-semibold text-slate-900">{p.name}</p>
-                    <p className="text-xs text-slate-500">
+                <div key={p.id} className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 text-sm">
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold text-slate-900">{p.name}</p>
+                    <p className="truncate text-xs text-slate-500">
                       {p.code} · {p.category.name}
                     </p>
                   </div>
-                  <Badge variant={p.stock <= 5 ? "danger" : "warning"}>
+                  <Badge variant={p.stock <= 5 ? "danger" : "warning"} className="shrink-0">
                     {p.stock} {p.unit}
                   </Badge>
                 </div>

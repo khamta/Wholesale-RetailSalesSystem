@@ -110,8 +110,8 @@ export function CategoriesClient({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-slate-900">{t("categories.title")}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-lg sm:text-xl font-bold text-slate-900">{t("categories.title")}</h1>
         {role === "ADMIN" && (
           <Button onClick={openCreate}>
             <Plus className="h-4 w-4" />

@@ -1,12 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/config/site";
 import { getServerLocale } from "@/i18n/server";
 import { I18nProvider } from "@/i18n/client";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  applicationName: siteConfig.name.lo,
   title: siteConfig.title.lo,
   description: siteConfig.title.en,
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: siteConfig.brandColor,
 };
 
 export default async function RootLayout({

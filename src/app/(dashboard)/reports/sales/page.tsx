@@ -55,7 +55,7 @@ export default async function SalesReportPage({
         />
       }
     >
-      <table className="w-full border border-slate-300 text-left text-xs">
+      <table className="w-full min-w-[680px] print:min-w-0 border border-slate-300 text-left text-xs">
         <thead className="bg-slate-100 font-bold text-slate-800">
           <tr>
             <th className="border border-slate-300 px-2.5 py-2 text-center w-10">ລ/ດ</th>

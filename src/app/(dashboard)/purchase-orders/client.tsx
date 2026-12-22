@@ -89,8 +89,8 @@ export function PurchaseOrdersClient({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold text-slate-900">{t("po.title")}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-lg sm:text-xl font-bold text-slate-900">{t("po.title")}</h1>
         <Button onClick={() => setModalOpen(true)}>
           <Plus className="h-4 w-4" />
           {t("po.new")}
@@ -99,8 +99,8 @@ export function PurchaseOrdersClient({
 
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+          <table className="w-full min-w-[660px] text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 whitespace-nowrap">
               <tr>
                 <th className="px-4 py-3">{t("po.poNo")}</th>
                 <th className="px-4 py-3">{t("po.date")}</th>
@@ -165,8 +165,8 @@ export function PurchaseOrdersClient({
             </Select>
           </div>
 
-          <div className="flex items-end gap-2">
-            <div className="flex-1">
+          <div className="flex flex-col sm:flex-row sm:items-end gap-2">
+            <div className="min-w-0 flex-1">
               <Label>{t("sales.addItem")}</Label>
               <Select value={selectedProductId} onChange={(e) => setSelectedProductId(e.target.value)}>
                 {products.map((p) => (
@@ -176,14 +176,14 @@ export function PurchaseOrdersClient({
                 ))}
               </Select>
             </div>
-            <Button type="button" variant="secondary" onClick={addItem}>
+            <Button type="button" variant="secondary" onClick={addItem} className="w-full sm:w-auto shrink-0">
               <Plus className="h-4 w-4" />
               {t("common.add")}
             </Button>
           </div>
 
-          <div className="rounded-lg border border-slate-200 overflow-hidden">
-            <table className="w-full text-left text-xs">
+          <div className="rounded-lg border border-slate-200 overflow-x-auto">
+            <table className="w-full min-w-[480px] text-left text-xs">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
                 <tr>
                   <th className="px-3 py-2">{t("products.name")}</th>

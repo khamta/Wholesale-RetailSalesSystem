@@ -38,7 +38,7 @@ export default async function ReceiptPage({
       title={`ໃບບິນຂາຍສິນຄ້າ / ຊຳລະເງິນ (${statusLabel})`}
       subtitle={`ເລກທີໃບບິນ: ${sale.invoiceNo} · ວັນທີ: ${formatDateTime(sale.saleDate)}`}
     >
-      <div className="mb-4 grid grid-cols-2 gap-4 rounded border border-slate-200 bg-slate-50 p-3 text-xs">
+      <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3 sm:gap-4 rounded border border-slate-200 bg-slate-50 p-3 text-xs">
         <div className="space-y-1">
           <p>
             <strong>ລູກຄ້າ:</strong> {sale.customer?.name ?? t("sales.walkIn")}
@@ -54,7 +54,7 @@ export default async function ReceiptPage({
             </p>
           )}
         </div>
-        <div className="space-y-1 text-right">
+        <div className="space-y-1 sm:text-right print:text-right">
           <p>
             <strong>ປະເພດການຂາຍ:</strong>{" "}
             {sale.saleType === "WHOLESALE" ? t("sales.wholesale") : t("sales.retail")}
@@ -68,7 +68,7 @@ export default async function ReceiptPage({
         </div>
       </div>
 
-      <table className="w-full border border-slate-300 text-left text-xs">
+      <table className="w-full min-w-[540px] print:min-w-0 border border-slate-300 text-left text-xs">
         <thead className="bg-slate-100 font-bold">
           <tr>
             <th className="border border-slate-300 px-2.5 py-2 text-center w-10">ລ/ດ</th>
@@ -128,30 +128,32 @@ export default async function ReceiptPage({
       {sale.payments.length > 0 && (
         <div className="mt-5">
           <h3 className="mb-1.5 text-xs font-bold text-slate-800">ປະຫວັດການຊຳລະຂອງໃບບິນນີ້</h3>
-          <table className="w-full border border-slate-300 text-left text-xs">
-            <thead className="bg-slate-100">
-              <tr>
-                <th className="border border-slate-300 px-2 py-1.5">ເລກທີໃບຮັບເງິນ</th>
-                <th className="border border-slate-300 px-2 py-1.5">ວັນທີຊຳລະ</th>
-                <th className="border border-slate-300 px-2 py-1.5">ຊ່ອງທາງ</th>
-                <th className="border border-slate-300 px-2 py-1.5 text-right">ຈຳນວນເງິນ</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sale.payments.map((p) => (
-                <tr key={p.id}>
-                  <td className="border border-slate-300 px-2 py-1 font-mono">{p.receiptNo}</td>
-                  <td className="border border-slate-300 px-2 py-1">{formatDateTime(p.paymentDate)}</td>
-                  <td className="border border-slate-300 px-2 py-1">
-                    {p.method === "CASH" ? t("payments.cash") : t("payments.transfer")}
-                  </td>
-                  <td className="border border-slate-300 px-2 py-1 text-right tabular-nums">
-                    {formatLAK(p.amount)}
-                  </td>
+          <div className="overflow-x-auto print:overflow-visible">
+            <table className="w-full min-w-[460px] print:min-w-0 border border-slate-300 text-left text-xs">
+              <thead className="bg-slate-100">
+                <tr>
+                  <th className="border border-slate-300 px-2 py-1.5">ເລກທີໃບຮັບເງິນ</th>
+                  <th className="border border-slate-300 px-2 py-1.5">ວັນທີຊຳລະ</th>
+                  <th className="border border-slate-300 px-2 py-1.5">ຊ່ອງທາງ</th>
+                  <th className="border border-slate-300 px-2 py-1.5 text-right">ຈຳນວນເງິນ</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {sale.payments.map((p) => (
+                  <tr key={p.id}>
+                    <td className="border border-slate-300 px-2 py-1 font-mono">{p.receiptNo}</td>
+                    <td className="border border-slate-300 px-2 py-1">{formatDateTime(p.paymentDate)}</td>
+                    <td className="border border-slate-300 px-2 py-1">
+                      {p.method === "CASH" ? t("payments.cash") : t("payments.transfer")}
+                    </td>
+                    <td className="border border-slate-300 px-2 py-1 text-right tabular-nums">
+                      {formatLAK(p.amount)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </ReportShell>

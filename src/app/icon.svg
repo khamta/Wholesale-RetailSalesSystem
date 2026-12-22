@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="32" y1="24" x2="480" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6" />
+      <stop offset="52%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#0D524D" />
+    </linearGradient>
+    <radialGradient id="glow" cx="28%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="badge" x1="340" y1="336" x2="424" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="16" y="16" width="480" height="480" rx="112" />
+    </clipPath>
+  </defs>
+
+  <!-- App Icon Squircle Base -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" />
+  <g clip-path="url(#squircle)">
+    <circle cx="150" cy="108" r="260" fill="url(#glow)" />
+  </g>
+  <rect x="24" y="24" width="464" height="464" rx="104" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="4" />
+
+  <!-- Storefront Body -->
+  <path
+    d="M132 176 H380 V364 Q380 396 348 396 H164 Q132 396 132 364 Z"
+    fill="#FFFFFF"
+  />
+  <!-- Subtle shadow below awning -->
+  <rect x="132" y="176" width="248" height="48" fill="#0F766E" fill-opacity="0.1" />
+
+  <!-- Isometric Inventory / Database Cube -->
+  <g>
+    <!-- Top face -->
+    <path d="M256 248 L310 278 L256 308 L202 278 Z" fill="#14B8A6" />
+    <!-- Left face -->
+    <path d="M202 278 L256 308 V368 L202 338 Z" fill="#0F766E" />
+    <!-- Right face -->
+    <path d="M310 278 L256 308 V368 L310 338 Z" fill="#115E59" />
+    <!-- Cube seam highlights -->
+    <path
+      d="M202 278 L256 308 L310 278 M256 308 V368"
+      stroke="#FFFFFF"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Package seal accent on top face -->
+    <path
+      d="M230 263 L282 293"
+      stroke="#CCFBF1"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Storefront Awning (3 Scallops) -->
+  <g>
+    <!-- Left segment -->
+    <path d="M148 112 H220 L204 176 H104 Z" fill="#FFFFFF" />
+    <path d="M104 176 A50 40 0 0 0 204 176 Z" fill="#FFFFFF" />
+    <!-- Center segment -->
+    <path d="M220 112 H292 L308 176 H204 Z" fill="#CCFBF1" />
+    <path d="M204 176 A52 40 0 0 0 308 176 Z" fill="#CCFBF1" />
+    <!-- Right segment -->
+    <path d="M292 112 H364 L408 176 H308 Z" fill="#FFFFFF" />
+    <path d="M308 176 A50 40 0 0 0 408 176 Z" fill="#FFFFFF" />
+    <!-- Awning fold line -->
+    <line x1="106" y1="176" x2="406" y2="176" stroke="#0F766E" stroke-opacity="0.14" stroke-width="4" />
+  </g>
+
+  <!-- Smart Management Verification Badge -->
+  <circle cx="382" cy="382" r="56" fill="url(#bg)" />
+  <circle cx="382" cy="382" r="44" fill="url(#badge)" />
+  <path
+    d="M361 383 L375 397 L405 366"
+    stroke="#FFFFFF"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
