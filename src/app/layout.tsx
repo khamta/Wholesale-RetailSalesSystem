@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/config/site";
 import { getServerLocale } from "@/i18n/server";
-import { I18nProvider } from "@/i18n/client";
+import { Providers } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <I18nProvider initialLocale={locale}>{children}</I18nProvider>
+        <Providers initialLocale={locale}>{children}</Providers>
       </body>
     </html>
   );

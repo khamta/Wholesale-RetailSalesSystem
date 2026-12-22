@@ -28,6 +28,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo, SystemIcon } from "@/config/brand";
+import { withBasePath } from "@/config/base-path";
 import { navGroups, type NavItem } from "@/config/nav";
 import { siteConfig, type Locale } from "@/config/site";
 import { useI18n } from "@/i18n/client";
@@ -150,7 +151,10 @@ export function AppShell({ user, children }: AppShellProps) {
           variant="outline"
           size="sm"
           className="w-full justify-center"
-          onClick={() => signOut({ callbackUrl: "/login" })}
+          onClick={async () => {
+            await signOut({ redirect: false });
+            window.location.assign(withBasePath("/login"));
+          }}
         >
           <LogOut className="h-3.5 w-3.5" />
           {t("auth.signOut")}

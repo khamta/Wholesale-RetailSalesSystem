@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
+    "dev": "next dev -H 0.0.0.0 --turbopack",
+    "build": "prisma generate && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
@@ -23,8 +23,16 @@
     "thesis:slides": "bun scripts/thesis-export-pptx.ts",
     "thesis:video": "node --env-file=.env scripts/thesis-video-manual.ts",
     "thesis:video-pptx": "node scripts/thesis-video-pptx.ts",
-    "thesis:export": "node scripts/thesis-render-diagrams.ts && node --env-file=.env scripts/thesis-capture-screenshots.ts && bun scripts/thesis-export-docx.ts && node scripts/thesis-export-pdf.ts"
+    "thesis:export": "node scripts/thesis-render-diagrams.ts && node --env-file=.env scripts/thesis-capture-screenshots.ts && bun scripts/thesis-export-docx.ts && node scripts/thesis-export-pdf.ts",
+    "postinstall": "prisma generate"
   },
+  "prisma": {
+    "seed": "bun prisma/seed.ts"
+  },
+  "trustedDependencies": [
+    "@prisma/client",
+    "prisma"
+  ],
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "clsx": "^2.1.1",
