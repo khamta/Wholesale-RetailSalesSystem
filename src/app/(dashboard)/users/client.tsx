@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Role } from "@prisma/client";
-import { KeyRound, Pencil, Plus, Shield, Trash2, UserCheck, Users } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Pencil, Plus, Shield, Trash2, UserCheck, Users } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { formatDateTime } from "@/lib/format";
 import { useOptimisticList } from "@/hooks/use-optimistic-list";
@@ -79,6 +79,9 @@ export function UsersClient({
     confirmPassword: "",
   });
   const [resetError, setResetError] = useState<string | null>(null);
+  const [showFormPassword, setShowFormPassword] = useState(false);
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   useEffect(() => {
     setItems(initialData);
@@ -97,6 +100,7 @@ export function UsersClient({
       role: "USER",
       employeeId: "",
     });
+    setShowFormPassword(false);
     setError(null);
     setSuccessMsg(null);
     setModalOpen(true);
@@ -111,6 +115,7 @@ export function UsersClient({
       role: row.role,
       employeeId: row.employee?.id ?? "",
     });
+    setShowFormPassword(false);
     setError(null);
     setSuccessMsg(null);
     setModalOpen(true);
@@ -119,6 +124,8 @@ export function UsersClient({
   const openReset = (row: UserRow) => {
     setResetting(row);
     setResetForm({ password: "", confirmPassword: "" });
+    setShowResetPassword(false);
+    setShowResetConfirm(false);
     setResetError(null);
     setSuccessMsg(null);
   };
@@ -447,14 +454,25 @@ export function UsersClient({
             <Label>
               {editing ? t("users.newPasswordOptional") : `${t("auth.password")} *`}
             </Label>
-            <Input
-              type="password"
-              required={!editing}
-              minLength={editing ? undefined : 6}
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              placeholder={editing ? t("users.leaveBlankToKeep") : t("users.passwordMinLength")}
-            />
+            <div className="relative">
+              <Input
+                type={showFormPassword ? "text" : "password"}
+                required={!editing}
+                minLength={editing ? undefined : 6}
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                placeholder={editing ? t("users.leaveBlankToKeep") : t("users.passwordMinLength")}
+                className="pr-9"
+              />
+              <button
+                type="button"
+                onClick={() => setShowFormPassword((prev) => !prev)}
+                aria-label={showFormPassword ? t("auth.hidePassword") : t("auth.showPassword")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
+              >
+                {showFormPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
@@ -483,24 +501,46 @@ export function UsersClient({
           )}
           <div>
             <Label>{t("users.newPassword")} *</Label>
-            <Input
-              type="password"
-              required
-              minLength={6}
-              value={resetForm.password}
-              onChange={(e) => setResetForm({ ...resetForm, password: e.target.value })}
-              placeholder={t("users.passwordMinLength")}
-            />
+            <div className="relative">
+              <Input
+                type={showResetPassword ? "text" : "password"}
+                required
+                minLength={6}
+                value={resetForm.password}
+                onChange={(e) => setResetForm({ ...resetForm, password: e.target.value })}
+                placeholder={t("users.passwordMinLength")}
+                className="pr-9"
+              />
+              <button
+                type="button"
+                onClick={() => setShowResetPassword((prev) => !prev)}
+                aria-label={showResetPassword ? t("auth.hidePassword") : t("auth.showPassword")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
+              >
+                {showResetPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
           <div>
             <Label>{t("users.confirmPassword")} *</Label>
-            <Input
-              type="password"
-              required
-              minLength={6}
-              value={resetForm.confirmPassword}
-              onChange={(e) => setResetForm({ ...resetForm, confirmPassword: e.target.value })}
-            />
+            <div className="relative">
+              <Input
+                type={showResetConfirm ? "text" : "password"}
+                required
+                minLength={6}
+                value={resetForm.confirmPassword}
+                onChange={(e) => setResetForm({ ...resetForm, confirmPassword: e.target.value })}
+                className="pr-9"
+              />
+              <button
+                type="button"
+                onClick={() => setShowResetConfirm((prev) => !prev)}
+                aria-label={showResetConfirm ? t("auth.hidePassword") : t("auth.showPassword")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
+              >
+                {showResetConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={() => setResetting(null)}>

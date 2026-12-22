@@ -1,21 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { Lock, Mail } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { BrandLogo } from "@/config/brand";
-import { siteConfig } from "@/config/site";
 import { useI18n } from "@/i18n/client";
 import { Button, Card, Input, Label } from "@/components/ui/primitives";
+
+const REMEMBER_STORAGE_KEY = "soukstore_remembered_login";
 
 export function LoginForm() {
   const router = useRouter();
   const { t } = useI18n();
-  const [email, setEmail] = useState("admin@souksamai.la");
-  const [password, setPassword] = useState("admin1234");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(REMEMBER_STORAGE_KEY);
+      if (!saved) return;
+      const parsed = JSON.parse(saved) as { email?: string; password?: string };
+      if (parsed.email) {
+        setEmail(parsed.email);
+        setPassword(parsed.password ?? "");
+        setRememberMe(true);
+      }
+    } catch {
+      localStorage.removeItem(REMEMBER_STORAGE_KEY);
+    }
+  }, []);
+
+  const handleRememberChange = (checked: boolean) => {
+    setRememberMe(checked);
+    if (!checked) {
+      try {
+        localStorage.removeItem(REMEMBER_STORAGE_KEY);
+      } catch {
+        // ignore storage errors
+      }
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,6 +63,16 @@ export function LoginForm() {
       return;
     }
 
+    try {
+      if (rememberMe) {
+        localStorage.setItem(REMEMBER_STORAGE_KEY, JSON.stringify({ email, password }));
+      } else {
+        localStorage.removeItem(REMEMBER_STORAGE_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
     router.push("/");
     router.refresh();
   };
@@ -47,7 +86,7 @@ export function LoginForm() {
           <p className="mt-1 text-xs text-slate-500">{t("auth.loginDesc")}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} autoComplete={rememberMe ? "on" : "off"} className="space-y-4">
           {error && (
             <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
               {error}
@@ -62,6 +101,7 @@ export function LoginForm() {
                 id="email"
                 type="email"
                 required
+                autoComplete={rememberMe ? "username" : "off"}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="pl-9"
@@ -75,25 +115,38 @@ export function LoginForm() {
               <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <Input
                 id="password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 required
+                autoComplete={rememberMe ? "current-password" : "new-password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="pl-9"
+                className="pl-9 pr-9"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
           </div>
+
+          <label className="flex items-center gap-2 text-xs text-slate-600 select-none cursor-pointer">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => handleRememberChange(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600 cursor-pointer"
+            />
+            <span>{t("auth.rememberMe")}</span>
+          </label>
 
           <Button type="submit" size="lg" className="w-full" disabled={loading}>
             {loading ? t("auth.signingIn") : t("auth.signIn")}
           </Button>
         </form>
-
-        <div className="mt-6 rounded-lg bg-slate-50 p-3 text-[11px] text-slate-500 border border-slate-200">
-          <p className="font-semibold text-slate-700 mb-1">{siteConfig.store.nameLo}</p>
-          <p>Admin: admin@souksamai.la / admin1234</p>
-          <p>Staff: staff@souksamai.la / staff1234</p>
-        </div>
       </Card>
     </div>
   );
