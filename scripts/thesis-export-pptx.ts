@@ -222,7 +222,8 @@ function addCard(
   h: number,
   title: string,
   body: string,
-  accentColor = C.tealDark
+  accentColor = C.tealDark,
+  bodyFontSize = 11.5
 ) {
   slide.addShape("roundRect", {
     x,
@@ -236,21 +237,21 @@ function addCard(
   slide.addShape("rect", { x, y: y + 0.12, w: 0.08, h: h - 0.24, fill: { color: accentColor } });
   slide.addText(title, {
     x: x + 0.22,
-    y: y + 0.14,
+    y: y + 0.12,
     w: w - 0.34,
-    h: 0.42,
+    h: 0.38,
     fontFace: FONT_LAO,
-    fontSize: 14,
+    fontSize: 13.5,
     bold: true,
     color: C.navy,
   });
   slide.addText(body, {
     x: x + 0.22,
-    y: y + 0.58,
+    y: y + 0.52,
     w: w - 0.34,
-    h: h - 0.72,
+    h: h - 0.62,
     fontFace: FONT_LAO,
-    fontSize: 11.5,
+    fontSize: bodyFontSize,
     color: C.slate700,
     valign: "top",
   });
@@ -272,99 +273,132 @@ async function main() {
   };
 
   // =========================================================================
-  // SLIDE 1: TITLE HERO SLIDE
+  // SLIDE 1: COVER SLIDE (MOES + KBAC DUAL-LOGO LAYOUT)
   // =========================================================================
   {
     const s = nextSlide();
-    s.background = { color: C.navy };
-    s.addShape("rect", { x: 0, y: 0, w: 0.35, h: 7.5, fill: { color: C.tealAccent } });
-    s.addShape("rect", { x: 9.6, y: 0, w: 3.733, h: 7.5, fill: { color: C.tealDark } });
+    s.background = { color: C.white };
 
-    const logoPath = join(ROOT, brief.university.logo);
-    if (existsSync(logoPath)) {
-      s.addShape("roundRect", {
-        x: 10.55,
-        y: 1.5,
-        w: 1.85,
-        h: 1.85,
-        fill: { color: C.white },
-        rectRadius: 0.15,
-      });
-      s.addImage({ path: logoPath, x: 10.68, y: 1.63, w: 1.6, h: 1.6 });
+    // Top & bottom subtle accent bars
+    s.addShape("rect", { x: 0, y: 0, w: 13.333, h: 0.12, fill: { color: C.tealDark } });
+    s.addShape("rect", { x: 0, y: 0.12, w: 13.333, h: 0.05, fill: { color: C.amber } });
+    s.addShape("rect", { x: 0, y: 7.33, w: 13.333, h: 0.05, fill: { color: C.amber } });
+    s.addShape("rect", { x: 0, y: 7.38, w: 13.333, h: 0.12, fill: { color: C.tealDark } });
+
+    // Opposite logos: Left = Ministry of Education & Sports, Right = KBAC
+    const moesLogoPath = join(ROOT, "assets", "moes-logo.png");
+    const kbacLogoPath = join(ROOT, brief.university.logo);
+    if (existsSync(moesLogoPath)) {
+      s.addImage({ path: moesLogoPath, x: 0.65, y: 0.42, w: 1.65, h: 1.65 });
     }
-    s.addText(brief.university.name_lo, {
-      x: 9.8,
-      y: 3.65,
-      w: 3.3,
-      h: 0.9,
-      align: "center",
-      fontFace: FONT_LAO,
-      fontSize: 13,
-      bold: true,
-      color: C.white,
-    });
-    s.addText(`ສົກສຶກສາ ${brief.project.academic_year}`, {
-      x: 9.8,
-      y: 4.7,
-      w: 3.3,
-      h: 0.4,
-      align: "center",
-      fontFace: FONT_LAO,
-      fontSize: 12,
-      color: C.tealLight,
-    });
+    if (existsSync(kbacLogoPath)) {
+      s.addImage({ path: kbacLogoPath, x: 10.78, y: 0.44, w: 1.9, h: 1.61 });
+    }
 
-    s.addText(brief.university.degree_lo, {
-      x: 0.85,
-      y: 0.9,
-      w: 8.3,
-      h: 0.45,
-      fontFace: FONT_LAO,
-      fontSize: 15,
-      bold: true,
-      color: C.tealAccent,
-    });
+    // Center institutional header
+    s.addText(
+      [
+        { text: "ກະຊວງສຶກສາ ແລະ ກິລາ", options: { bold: true, align: "center", breakLine: true } },
+        { text: "ພະແນກສຶກສາທິການ ແລະ ກິລາແຂວງຄຳມ່ວນ", options: { bold: false, align: "center", breakLine: true } },
+        { text: brief.university.name_lo, options: { bold: true, align: "center", breakLine: true } },
+        { text: "ພາກວິຊາ : ເທັກໂນໂລຢີ ຂໍ້ມູນຂ່າວສານ (ໄອທີ)", options: { bold: false, align: "center", breakLine: true } },
+        { text: "ລະດັບຊັ້ນສູງ", options: { bold: false, align: "center" } },
+      ],
+      {
+        x: 2.55,
+        y: 0.36,
+        w: 8.23,
+        h: 2.15,
+        fontFace: FONT_LAO,
+        fontSize: 16,
+        color: C.navy,
+        align: "center",
+        valign: "top",
+        paraSpaceAfter: 4,
+      }
+    );
+
+    // Subtle divider line
+    s.addShape("rect", { x: 3.2, y: 2.66, w: 6.93, h: 0.03, fill: { color: C.amber } });
+
+    // Project titles (Lao + English)
     s.addText(brief.project.title_lo, {
-      x: 0.85,
-      y: 1.65,
-      w: 8.4,
-      h: 1.6,
+      x: 0.75,
+      y: 2.86,
+      w: 11.83,
+      h: 0.95,
       fontFace: FONT_LAO,
-      fontSize: 30,
+      fontSize: 25,
       bold: true,
-      color: C.white,
+      color: C.tealDark,
+      align: "center",
+      valign: "middle",
     });
-    s.addText(brief.project.title_en, {
-      x: 0.85,
-      y: 3.3,
-      w: 8.4,
-      h: 0.6,
+    s.addText(brief.project.title_en.toUpperCase(), {
+      x: 0.75,
+      y: 3.84,
+      w: 11.83,
+      h: 0.65,
       fontFace: FONT_EN,
-      fontSize: 20,
+      fontSize: 19,
       bold: true,
-      color: C.tealLight,
+      color: C.navy,
+      align: "center",
+      valign: "middle",
     });
 
-    s.addShape("rect", { x: 0.85, y: 4.2, w: 2.2, h: 0.06, fill: { color: C.amber } });
-
-    const studentLines = brief.students.map((st) => `${st.name_lo}  (${st.student_id})`).join("\n");
-    s.addText(`ນັກສຶກສາ:\n${studentLines}`, {
-      x: 0.85,
-      y: 4.5,
-      w: 8.3,
-      h: 1.1,
+    // Presenters (left) & Advisor (right)
+    const studentRuns = [
+      { text: "ນຳສະເໜີໂດຍ :", options: { bold: true, color: C.tealDark, breakLine: true } },
+      ...brief.students.map((st, idx) => ({
+        text: `${st.name_lo}`,
+        options: {
+          color: C.navy,
+          breakLine: idx < brief.students.length - 1,
+        },
+      })),
+    ];
+    s.addText(studentRuns, {
+      x: 1.5,
+      y: 4.82,
+      w: 4.8,
+      h: 1.5,
       fontFace: FONT_LAO,
-      fontSize: 13.5,
-      color: C.white,
+      fontSize: 15.5,
+      align: "left",
+      valign: "top",
+      paraSpaceAfter: 8,
     });
-    s.addText(`ອາຈານຜູ້ນຳພາ: ${brief.advisor.name_lo}`, {
-      x: 0.85,
-      y: 5.85,
-      w: 8.3,
-      h: 0.45,
+    s.addText(
+      [
+        { text: "ອາຈານນຳພາ :", options: { bold: true, color: C.tealDark, breakLine: true } },
+        { text: brief.advisor.name_lo, options: { color: C.navy } },
+      ],
+      {
+        x: 7.5,
+        y: 4.82,
+        w: 4.6,
+        h: 1.5,
+        fontFace: FONT_LAO,
+        fontSize: 15.5,
+        align: "left",
+        valign: "top",
+        paraSpaceAfter: 8,
+      }
+    );
+
+    // Academic year at bottom center
+    s.addText(`ສົກຮຽນ ${brief.project.academic_year}`, {
+      x: 2.0,
+      y: 6.55,
+      w: 9.33,
+      h: 0.48,
       fontFace: FONT_LAO,
-      fontSize: 13.5,
-      color: C.tealLight,
+      fontSize: 16,
+      bold: true,
+      color: C.navy,
+      align: "center",
+      valign: "middle",
     });
   }
 
@@ -403,10 +437,24 @@ async function main() {
   {
     const s = nextSlide();
     addContentHeader(s, "1.1 ຄວາມເປັນມາ ແລະ ບັນຫາຂອງລະບົບປັດຈຸບັນ", `${brief.organization.name_lo} · ${brief.organization.address_lo}`, slideNo, TOTAL);
-    addCard(s, 0.6, 1.45, 5.9, 2.45, "1. ບັນທຶກຂໍ້ມູນດ້ວຍເຈ້ຍ ຊັກຊ້າ ແລະ ອາດສູນຫາຍ", "ການຈົດບັນທຶກສິນຄ້າ ແລະ ການຂາຍໃສ່ປຶ້ມບັນຊີເຮັດໃຫ້ຄົ້ນຫາຂໍ້ມູນຍາກ, ໃຊ້ເວລາດົນ ແລະ ສ່ຽງຕໍ່ການສູນຫາຍຂອງເອກະສານ.", C.rose);
-    addCard(s, 6.8, 1.45, 5.9, 2.45, "2. ຄິດໄລ່ໃບບິນ & ລາຍຮັບ-ລາຍຈ່າຍ ມັກຜິດພາດ", "ຕ້ອງບວກໃບບິນດ້ວຍເຄື່ອງຄິດເລກເທື່ອລະໃບ ທັງລາຄາຂາຍສົ່ງ ແລະ ຂາຍຍ່ອຍ ເຮັດໃຫ້ການສະຫຼຸບປະຈຳວັນ/ເດືອນຜິດພາດໄດ້ງ່າຍ.", C.amber);
-    addCard(s, 0.6, 4.15, 5.9, 2.45, "3. ບໍ່ສາມາດກວດສອບສະຕັອກຄົງເຫຼືອໄດ້ທັນທີ", "ຕ້ອງນັບສິນຄ້າຕົວຈິງໃນສາງເທື່ອລະລາຍການ ບໍ່ຮູ້ທັນທີວ່າສິນຄ້າໃດໃກ້ໝົດ ເຮັດໃຫ້ສັ່ງຊື້ບໍ່ທັນຄວາມຕ້ອງການ.", C.tealDark);
-    addCard(s, 6.8, 4.15, 5.9, 2.45, "4. ການຕິດຕາມລູກຄ້າຕິດໜີ້ມີຄວາມຫຍຸ້ງຍາກ", "ລູກຄ້າຊື້ແບບຕິດໜີ້ ແລະ ຊຳລະຫຼາຍງວດ ຕ້ອງຄົ້ນຫາຊື່ຕາມປຶ້ມເກົ່າ ເຮັດໃຫ້ອັບເດດຍອດໜີ້ຊ້າ ແລະ ອາດຫຼົງລືມ.", C.navy);
+    addCard(
+      s,
+      0.6,
+      1.32,
+      12.13,
+      1.68,
+      "ຄວາມເປັນມາຂອງລະບົບ (Background)",
+      [
+        "• ການຂະຫຍາຍຕົວທາງດ້ານເສດຖະກິດ-ການຄ້າ ແລະ ການແຂ່ງຂັນຂອງທຸລະກິດຮ້ານຂາຍເຄື່ອງສົ່ງ-ຍ່ອຍ ເຮັດໃຫ້ຕ້ອງນຳເຕັກໂນໂລຊີຄອມພິວເຕີເຂົ້າມາຊ່ວຍບໍລິຫານຂໍ້ມູນໃຫ້ສະດວກ, ວ່ອງໄວ ແລະ ຊັດເຈນ.",
+        `• ${brief.organization.name_lo} (${brief.organization.address_lo}) ມີລູກຄ້າຊື້-ຂາຍທຸກມື້ ແຕ່ລະບົບເກົ່າຍັງຈົດບັນທຶກໃສ່ປຶ້ມ-ເຈ້ຍ ຈຶ່ງພັດທະນາລະບົບຈັດການຖານຂໍ້ມູນຂຶ້ນເພື່ອແກ້ໄຂບັນຫາ.`,
+      ].join("\n"),
+      C.tealDark,
+      10.5
+    );
+    addCard(s, 0.6, 3.16, 5.9, 1.76, "1. ບັນທຶກຂໍ້ມູນດ້ວຍເຈ້ຍ ຊັກຊ້າ ແລະ ອາດສູນຫາຍ", "ການຈົດບັນທຶກສິນຄ້າ ແລະ ການຂາຍໃສ່ປຶ້ມບັນຊີເຮັດໃຫ້ຄົ້ນຫາຂໍ້ມູນຍາກ, ໃຊ້ເວລາດົນ ແລະ ສ່ຽງຕໍ່ການສູນຫາຍຂອງເອກະສານ.", C.rose, 10.5);
+    addCard(s, 6.83, 3.16, 5.9, 1.76, "2. ຄິດໄລ່ໃບບິນ & ລາຍຮັບ-ລາຍຈ່າຍ ມັກຜິດພາດ", "ຕ້ອງບວກໃບບິນດ້ວຍເຄື່ອງຄິດເລກເທື່ອລະໃບ ທັງລາຄາຂາຍສົ່ງ ແລະ ຂາຍຍ່ອຍ ເຮັດໃຫ້ການສະຫຼຸບປະຈຳວັນ/ເດືອນຜິດພາດໄດ້ງ່າຍ.", C.amber, 10.5);
+    addCard(s, 0.6, 5.08, 5.9, 1.76, "3. ບໍ່ສາມາດກວດສອບສະຕັອກຄົງເຫຼືອໄດ້ທັນທີ", "ຕ້ອງນັບສິນຄ້າຕົວຈິງໃນສາງເທື່ອລະລາຍການ ບໍ່ຮູ້ທັນທີວ່າສິນຄ້າໃດໃກ້ໝົດ ເຮັດໃຫ້ສັ່ງຊື້ບໍ່ທັນຄວາມຕ້ອງການ.", C.tealDark, 10.5);
+    addCard(s, 6.83, 5.08, 5.9, 1.76, "4. ການຕິດຕາມລູກຄ້າຕິດໜີ້ມີຄວາມຫຍຸ້ງຍາກ", "ລູກຄ້າຊື້ແບບຕິດໜີ້ ແລະ ຊຳລະຫຼາຍງວດ ຕ້ອງຄົ້ນຫາຊື່ຕາມປຶ້ມເກົ່າ ເຮັດໃຫ້ອັບເດດຍອດໜີ້ຊ້າ ແລະ ອາດຫຼົງລືມ.", C.navy, 10.5);
   }
 
   // =========================================================================
